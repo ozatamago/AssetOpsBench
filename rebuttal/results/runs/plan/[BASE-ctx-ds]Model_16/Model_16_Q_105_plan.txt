@@ -1,0 +1,21 @@
+Question: Provide some sensors of asset Wind Turbine.
+Plan:
+#Task1: List all failure modes of asset Wind Turbine
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of all failure modes associated with the Wind Turbine asset
+
+#Task2: Identify the relevant sensors that can be used to monitor the failure modes of Wind Turbine
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A mapping of each Wind Turbine failure mode to its relevant monitoring sensors
+
+#Task3: Retrieve the sensor data and metadata available for the Wind Turbine asset
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A list of sensors and associated metadata available for the Wind Turbine asset
+
+#Task4: Cross-reference the relevant sensors with the available sensors and provide the final list of sensors for Wind Turbine
+#Agent4: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A consolidated list of sensors of asset Wind Turbine that are relevant to its failure modes and available in the IoT data

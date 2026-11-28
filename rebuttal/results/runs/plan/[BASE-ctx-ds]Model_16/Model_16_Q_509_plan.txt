@@ -1,0 +1,21 @@
+Question: Can you detect any anomalies in Chiller 6's Condenser Water Flow in the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Download historical sensor data for Chiller 6's "Condenser Water Flow" at site MAIN for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-03T23:59:59)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the Condenser Water Flow time-series data for Chiller 6 at MAIN for the specified week
+
+#Task2: Analyze the downloaded time-series data to detect anomalies in Chiller 6's Condenser Water Flow
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report identifying any anomalous points/periods in the Condenser Water Flow data, with timestamps and severity
+
+#Task3: Determine the relevant failure modes and sensors associated with Condenser Water Flow anomalies for Chiller 6
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of potential failure modes linked to the detected Condenser Water Flow anomalies and the sensors to prioritize for monitoring
+
+#Task4: Generate a work order for Chiller 6 at MAIN based on the detected anomalies and identified failure modes
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A prioritized work order with recommended corrective/preventive actions for Chiller 6 addressing the Condenser Water Flow anomalies

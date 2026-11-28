@@ -1,0 +1,21 @@
+Question: When power input of Chiller 6 drops, what is the potential failure that causes it?
+Plan:
+#Task1: Identify the potential failure mode(s) that cause a drop in power input for Chiller 6
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of potential failure modes of Chiller 6 associated with a drop in power input, including the relevant sensors for monitoring each failure
+
+#Task2: Retrieve historical power input sensor data for Chiller 6 to confirm the power drop
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Historical sensor data (JSON) for Chiller 6 power input covering the period of the observed drop
+
+#Task3: Analyze the retrieved power input time-series data to characterize the drop and detect anomalies
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly analysis report identifying the timing, magnitude, and pattern of the power input drop in Chiller 6
+
+#Task4: Correlate the identified failure mode(s) with the confirmed power drop and generate a corrective work order
+#Agent4: WorkOrder Agent
+#Dependency4: #S1, #S3
+#ExpectedOutput4: A prioritized work order for Chiller 6 recommending inspection/corrective action for the most likely failure causing the power input drop

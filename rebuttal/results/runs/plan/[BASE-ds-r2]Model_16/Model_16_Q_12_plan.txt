@@ -1,0 +1,21 @@
+Question: Retrieve sensor data for Chiller 6 from June 2020.
+Plan:
+#Task1: Identify the site and asset details for Chiller 6, and confirm the relevant sensors (e.g., Chiller Efficiency, Return Temperature, Power Input) available for monitoring.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of relevant sensors and failure modes for Chiller 6, including the sensor names to be used for data retrieval.
+
+#Task2: Retrieve the list of sites and assets to locate Chiller 6 and determine its site identifier.
+#Agent2: IoT Data Download
+#Dependency2: None
+#ExpectedOutput2: The site name and asset identifier for Chiller 6.
+
+#Task3: Download historical sensor data for Chiller 6 for June 2020 (2016-06-01T00:00:00 to 2016-06-30T23:59:59) for the sensors identified in #S1.
+#Agent3: IoT Data Download
+#Dependency3: #S1, #S2
+#ExpectedOutput3: JSON file(s) containing June 2020 sensor data for Chiller 6.
+
+#Task4: Merge the downloaded JSON files into a single JSON file and verify the data covers the full June 2020 period.
+#Agent4: IoT Data Download
+#Dependency4: #S3
+#ExpectedOutput4: A single merged JSON file with complete June 2020 sensor data for Chiller 6.

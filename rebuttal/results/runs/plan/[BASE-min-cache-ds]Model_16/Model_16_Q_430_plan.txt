@@ -1,0 +1,21 @@
+Question: We are building an early detection and remediation system for potential failures, such as condenser water side fouling, for Chiller 9 with equipment ID CWC04009 at main site site with two month’s period from 2020-05-01T12:30:00 to 2022-06-30T19:30:00.  We like to review the chiller’s performance of the period with any anomalies or operation violations as alerts, and provide the guideline on work order generation?
+Plan:
+#Task1: Retrieve the relevant sensors for detecting condenser water side fouling on Chiller 9 (CWC04009) and download the historical sensor data for the specified two-month period (2020-05-01T12:30:00 to 2022-06-30T19:30:00).
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of relevant sensors mapped to condenser water side fouling for Chiller 9, which will be used to define the data download scope.
+
+#Task2: Download the historical sensor data for Chiller 9 (CWC04009) at the main site for the identified sensors over the period 2020-05-01T12:30:00 to 2022-06-30T19:30:00.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A merged JSON file containing the historical time-series data for the relevant sensors of Chiller 9 over the specified period.
+
+#Task3: Analyze the downloaded time-series data to detect anomalies and operation violations indicating potential condenser water side fouling for Chiller 9.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly and operation violation report with alerts for the specified period, highlighting potential condenser water side fouling events.
+
+#Task4: Generate a work order guideline and recommendation for Chiller 9 based on the detected anomalies and alerts.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order recommendation (including priority and suggested corrective/preventive actions) for addressing the detected condenser water side fouling on Chiller 9.

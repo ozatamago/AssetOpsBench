@@ -1,0 +1,21 @@
+Question: Get all the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group for work order, alert, and anomaly.
+Plan:
+#Task1: Download all events (work orders, alerts, and anomalies) for equipment CWC04009 for the month of June 2020 (2020-06-01T00:00:00 to 2020-06-30T23:59:59).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing all events for CWC04009 during June 2020, including event type (work order, alert, anomaly), timestamps, and event details.
+
+#Task2: Analyze the downloaded events file to detect and confirm anomalies in the CWC04009 event data for June 2020.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A list of confirmed anomalies with timestamps and descriptions for CWC04009 in June 2020.
+
+#Task3: Retrieve and analyze the work orders and alerts for CWC04009 from the events file, grouping them by event type.
+#Agent3: WorkOrder Agent
+#Dependency3: #S1
+#ExpectedOutput3: A grouped summary of work orders and alerts for CWC04009 in June 2020, including counts, statuses, and key details per group.
+
+#Task4: Combine the grouped work order, alert, and anomaly results into a single summary report for CWC04009 for June 2020.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A consolidated summary report of all events for CWC04009 in June 2020, organized by event group (work order, alert, anomaly) with counts and key findings.

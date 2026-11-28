@@ -58,6 +58,87 @@ RESULT_DIR = "/home/track1_result/"
 PLAN_DIR = RESULT_DIR + "plan/"
 TRAJECTORY_DIR = RESULT_DIR + "trajectory/"
 EXP_DIR = RESULT_DIR + "exp/"
+# Output folder tag. "BASE" keeps the original layout; rebuttal variants use
+# e.g. RUN_TAG=BASE-min (B1), BASE-ctx (B2), BASE-min-ctx (B3).
+RUN_TAG = os.getenv("RUN_TAG", "BASE")
+
+# ---------------------------------------------------------------------------------------------
+# Rebuttal caching baseline (eZGk W4, oe9W C1). USE_TOOL_CACHE=1 gives every executor agent of
+# one query the same in-memory tool-result cache, so a tool called again with the same input in
+# a later plan step returns the stored result instead of running. The cache is cleared at the
+# start of each query (no file, no leak across queries). ReActXen 97606e8 has the cache
+# (agents.py: use_tool_cache, ToolInvocationCache) but builds one per agent, i.e. per step, and
+# keys JSON inputs inconsistently; the subclass below fixes both. Off by default.
+# Each hit / miss / add is logged to llm_calls/<RUN_TAG>.toolcache.jsonl.
+# ---------------------------------------------------------------------------------------------
+USE_TOOL_CACHE = os.getenv("USE_TOOL_CACHE", "0") == "1"
+_QCACHE = None
+if USE_TOOL_CACHE:
+    import reactxen.agents.react.agents as _RA
+    from reactxen.utils.tool_cache import ToolInvocationCache as _TIC
+
+    class _QueryToolCache(_TIC):
+        def __init__(self):
+            self.cache = {}
+            self.cache_file = None
+            self.counts = {"hit": 0, "miss": 0, "add": 0}
+            self.log_path = os.path.join(RESULT_DIR, "llm_calls", f"{RUN_TAG}.toolcache.jsonl")
+
+        def _load_cache_from_file(self):
+            return {}
+
+        def _save_cache_to_file(self):
+            pass
+
+        def _generate_cache_key(self, tool_name, tool_parameters):
+            name = str(tool_name).strip().lower()
+            if isinstance(tool_parameters, str):
+                p = tool_parameters.strip()
+                try:
+                    p = json.loads(p)
+                except Exception:
+                    return f"{name}::{p}"
+            else:
+                p = tool_parameters
+            try:
+                return f"{name}::{json.dumps(p, sort_keys=True, default=str)}"
+            except Exception:
+                return f"{name}::{p}"
+
+        def _log(self, event, tool_name, key):
+            self.counts[event] += 1
+            try:
+                os.makedirs(os.path.dirname(self.log_path), exist_ok=True)
+                with open(self.log_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"ts": time.time(), "qid": os.getenv("CURRENT_QID", ""),
+                                        "event": event, "tool": str(tool_name), "key": key[:300]}) + "\n")
+            except Exception:
+                pass
+
+        def get_from_cache(self, tool_name, tool_parameters):
+            key = self._generate_cache_key(tool_name, tool_parameters)
+            ans = self.cache.get(key)
+            self._log("hit" if ans else "miss", tool_name, key)
+            return ans
+
+        def add_to_cache(self, tool_name, tool_parameters, result):
+            key = self._generate_cache_key(tool_name, tool_parameters)
+            self.cache[key] = result
+            self._log("add", tool_name, key)
+
+        def reset(self):
+            self.cache.clear()
+            self.counts = {"hit": 0, "miss": 0, "add": 0}
+
+    _QCACHE = _QueryToolCache()
+    _RA.ToolInvocationCache = lambda *a, **k: _QCACHE          # every agent gets the shared cache
+    _orig_react_init = _RA.ReactAgent.__init__
+
+    def _react_init_with_cache(self, *a, **k):
+        k["use_tool_cache"] = True
+        _orig_react_init(self, *a, **k)
+
+    _RA.ReactAgent.__init__ = _react_init_with_cache
 
 
 def _write_time_token_file(path: str, payload: dict) -> None:
@@ -76,7 +157,12 @@ def load_scenarios(utterance_ids):
 
     filtered_df = df[df["id"].isin(utterance_ids)]
 
-    return filtered_df.to_dict(orient="records")
+    records = filtered_df.to_dict(orient="records")
+    if os.getenv("KEEP_ID_ORDER", "0") == "1":
+        # Rebuttal runs: run scenarios in the order given (default: dataset order).
+        pos = {int(u): i for i, u in enumerate(utterance_ids)}
+        records.sort(key=lambda r: pos.get(int(r["id"]), len(pos)))
+    return records
 
 
 def run_planning_workflow(
@@ -133,7 +219,7 @@ def run_planning_workflow(
         llm=llm_model,
     )
 
-    plan_subdir = os.path.join(PLAN_DIR, f"[BASE]Model_{llm_model}")
+    plan_subdir = os.path.join(PLAN_DIR, f"[{RUN_TAG}]Model_{llm_model}")
     os.makedirs(plan_subdir, exist_ok=True)
 
     saved_plan_prefix = os.path.join(plan_subdir, f"Model_{llm_model}_Q_{qid}_plan")
@@ -151,17 +237,23 @@ def run_planning_workflow(
 def run(utterances, generate_steps_only=False, llm_model=16):
     os.makedirs(TRAJECTORY_DIR, exist_ok=True)
     os.makedirs(EXP_DIR, exist_ok=True)
-    exp_subdir = os.path.join(EXP_DIR, f"[BASE]Model_{llm_model}")
+    exp_subdir = os.path.join(EXP_DIR, f"[{RUN_TAG}]Model_{llm_model}")
     os.makedirs(exp_subdir, exist_ok=True)
 
     for utterance in utterances:
+        if os.path.exists(os.getenv("TOKENROUTER_STOP_FILE", "/home/track1_result/STOP_BUDGET")):
+            print("[rebuttal] budget stop file found; not starting more scenarios")
+            break
+        os.environ["CURRENT_QID"] = str(utterance["id"])  # tags LLM call-log lines (rebuttal runs)
+        if _QCACHE is not None:
+            _QCACHE.reset()  # per-query cache: nothing carries over between scenarios
         start_time = time.perf_counter()
         input_tokens_count=0
         generated_tokens_count=0
         
         logger.info("=" * 10)
         logger.info(f"ID: {utterance['id']}, Task: {utterance['text']}")
-        trajectory_subdir = os.path.join(TRAJECTORY_DIR, f"[BASE]Model_{llm_model}")
+        trajectory_subdir = os.path.join(TRAJECTORY_DIR, f"[{RUN_TAG}]Model_{llm_model}")
         os.makedirs(trajectory_subdir, exist_ok=True)
         trajectory_file = os.path.join(trajectory_subdir, f"Q_{utterance['id']}_trajectory.json")
 
@@ -211,7 +303,11 @@ def run(utterances, generate_steps_only=False, llm_model=16):
             "total_input_tokens": input_tokens_count,
             "total_generated_tokens": generated_tokens_count,
         }
-        
+        if _QCACHE is not None:
+            payload["tool_cache_hits"] = _QCACHE.counts["hit"]
+            payload["tool_cache_misses"] = _QCACHE.counts["miss"]
+            payload["tool_cache_adds"] = _QCACHE.counts["add"]
+
         time_token_path = os.path.join(exp_subdir, f"Model_{llm_model}_Q_{utterance['id']}_time_token.txt")
         _write_time_token_file(time_token_path, payload)
 

@@ -1,0 +1,21 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+Plan:
+#Task1: Retrieve and prepare the historical sensor data for Chiller 9 from 'chiller9_annotated_small_test.csv', including the target 'Chiller 9 Condenser Water Flow' and the input parameters 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A cleaned JSON file containing the timestamped series for the target and all specified input parameters, ready for time series analysis
+
+#Task2: Forecast the next 24 hours of 'Chiller 9 Condenser Water Flow' using the prepared data and the specified input parameters as exogenous regressors
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A forecast of 'Chiller 9 Condenser Water Flow' for the next 24 hours, including confidence intervals and a summary of the selected model
+
+#Task3: Analyze the forecast results to identify any anomalies or abnormal trends in the predicted 'Chiller 9 Condenser Water Flow'
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: A report listing detected anomalies or abnormal trends in the forecasted condenser water flow with timestamps and severity
+
+#Task4: Generate a preventive maintenance work order for Chiller 9 based on the forecast and any detected anomalies in condenser water flow
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A prioritized work order with recommended actions for Chiller 9 condenser water flow maintenance

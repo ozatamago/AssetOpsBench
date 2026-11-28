@@ -1,0 +1,16 @@
+Question: Can you provide guidance on bundling corrective work orders together to optimize the maintenance schedule for Chiller 9 with equipment ID CWC04009 covering years of 2017, 2018 and 2019, bundle has to be happen within two weeks and have at least two work orders, also tell the details of each bundle?
+Plan:
+#Task1: Retrieve all corrective work orders for Chiller 9 (equipment ID CWC04009) covering the years 2017, 2018, and 2019, including work order IDs, dates, descriptions, and failure details
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A list of corrective work orders for CWC04009 from 2017–2019 with work order ID, date, description, and associated failure/anomaly details
+
+#Task2: Group the retrieved work orders into bundles where each bundle contains at least two work orders and all work orders within a bundle fall within a two-week window
+#Agent2: WorkOrder Agent
+#Dependency2: #S1
+#ExpectedOutput2: A set of bundles, each with at least two work orders spanning no more than two weeks, including the work order IDs and dates in each bundle
+
+#Task3: Provide the details of each bundle, including the work orders it contains, their dates, descriptions, and the rationale for bundling them to optimize the maintenance schedule
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A detailed description of each bundle with its constituent work orders, dates, descriptions, and bundling rationale for the optimized maintenance schedule of Chiller 9

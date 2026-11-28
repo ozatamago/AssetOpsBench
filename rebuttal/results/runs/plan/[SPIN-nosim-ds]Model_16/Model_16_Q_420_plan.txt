@@ -1,0 +1,21 @@
+Question: Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts.
+Plan:
+#Task1: Download historical sensor data for chiller 9 (equipment ID CWC04009) for the period 2020-06-01T00:00:00 to 2020-06-30T23:59:59, including all relevant monitoring sensors (e.g., chilled water leaving/return temperature, power input, efficiency).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the June 2020 time-series data for CWC04009 across the relevant sensors.
+
+#Task2: Analyze the downloaded June 2020 time-series data for CWC04009 to detect anomalies and operation violations (e.g., spikes, drops, out-of-range values) and produce an alerts list.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A list of detected anomalies and operation violations with timestamps and affected sensors for CWC04009 in June 2020.
+
+#Task3: Map the detected anomalies to potential failure modes and identify the relevant sensors for chiller 9 to interpret the alerts.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A mapping of each detected anomaly to its potential failure mode(s) and prioritized relevant sensors for CWC04009.
+
+#Task4: Generate prioritized work orders and maintenance recommendations for chiller 9 based on the detected anomalies and mapped failure modes.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2 #S3
+#ExpectedOutput4: A set of prioritized work orders (preventive/corrective) with recommendations for CWC04009 addressing the June 2020 anomalies.

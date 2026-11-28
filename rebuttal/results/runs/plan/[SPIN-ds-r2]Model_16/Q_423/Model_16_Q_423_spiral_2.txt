@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Retrieve historical work order information up to end of June 2020 for Chiller 9 (equipment ID CWC04009), including failure modes, anomalies, alerts, and performance metrics.
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A structured summary of historical work orders, associated failure modes, anomalies, and performance metrics for CWC04009 up to June 2020.
+
+#Task2: Identify the failure modes of Chiller 9 and the relevant sensors that can detect them, along with the temporal behavior of key sensor signals.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes for Chiller 9 mapped to relevant sensors and their expected temporal behaviors.
+
+#Task3: Download historical sensor data for CWC04009 at its site for the relevant sensors identified in #S2, covering the period up to end of June 2020.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: JSON files containing historical sensor data for the identified sensors of CWC04009.
+
+status: Not accomplished
+can_answer_now:False

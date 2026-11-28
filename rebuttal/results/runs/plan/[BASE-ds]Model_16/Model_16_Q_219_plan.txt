@@ -1,0 +1,21 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+Plan:
+#Task1: Load and inspect 'chiller9_annotated_small_test.csv', verify the presence of the target column 'Chiller 9 Condenser Water Flow' and all nine input columns, and confirm data quality (timestamps, missing values, ordering).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A validated dataset summary listing the target column, the nine input columns, row count, time range, and any missing or malformed values.
+
+#Task2: Analyze the historical 'Chiller 9 Condenser Water Flow' series and its relationship to the nine input parameters to identify anomalies, trends, and relevant temporal behavior for forecasting.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly and trend report for 'Chiller 9 Condenser Water Flow' plus a ranked list of the most relevant input parameters for the forecast.
+
+#Task3: Forecast the next horizon of 'Chiller 9 Condenser Water Flow' using the nine input parameters, selecting an appropriate pretrained model and context length, and produce the forecast output.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A forecast of 'Chiller 9 Condenser Water Flow' with predicted values, timestamps, and model/context-length details.
+
+#Task4: Review the forecast for any predicted anomalies or abnormal condenser water flow conditions and, if warranted, generate a preventive maintenance work order for Chiller 9.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order (or a no-action recommendation) for Chiller 9 with priority, recommended action, and reference to the forecast findings.

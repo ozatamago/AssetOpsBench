@@ -1,0 +1,21 @@
+Question: Find and run several methods to analyze data sensor 'Chiller 9 Condenser Water Flow' using data in 'data/tsfm_test_data/chiller9_tsad-small.csv'.
+Plan:
+#Task1: Download and prepare the sensor data for 'Chiller 9 Condenser Water Flow' from the file 'data/tsfm_test_data/chiller9_tsad-small.csv', and identify the relevant failure modes and sensors associated with Chiller 9 Condenser Water Flow.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A cleaned JSON/CSV dataset containing the 'Chiller 9 Condenser Water Flow' time series, along with metadata on the asset and sensor.
+
+#Task2: Determine the failure modes of Chiller 9 that can be detected by 'Chiller 9 Condenser Water Flow' and list the relevant sensors for monitoring these failures.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes mapped to 'Chiller 9 Condenser Water Flow' and prioritized relevant sensors.
+
+#Task3: Run anomaly detection and forecasting on the 'Chiller 9 Condenser Water Flow' time series data to identify anomalies and predict future values.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1
+#ExpectedOutput3: An anomaly report and a forecast (e.g., next 24 hours) for 'Chiller 9 Condenser Water Flow'.
+
+#Task4: Generate a work order based on the detected anomalies and failure mode analysis for Chiller 9 Condenser Water Flow.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A prioritized work order with recommended preventive/corrective actions for Chiller 9.

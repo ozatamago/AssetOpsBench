@@ -1,0 +1,21 @@
+Question: Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009?
+Plan:
+#Task1: Retrieve historical sensor data and asset history for equipment CWC04009, including the most recent work order records, to establish the data foundation for prediction.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON files containing historical sensor data and asset metadata for CWC04009, plus the list of prior work orders with timestamps.
+
+#Task2: Analyze the retrieved time-series data for CWC04009 to detect anomalies and degradation patterns that typically precede a work order.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Anomaly report and degradation trend summary for CWC04009's key sensors.
+
+#Task3: Identify relevant failure modes and sensors for CWC04009 and map detected anomalies to likely failure causes.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: Ranked list of probable failure modes with associated sensors and their temporal behavior.
+
+#Task4: Estimate the probability of the next work order for CWC04009 based on anomaly findings, failure mode mapping, and historical work order frequency.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Predicted probability of the next work order for CWC04009 with supporting rationale and recommended monitoring actions.

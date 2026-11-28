@@ -1,0 +1,16 @@
+Question: what was the return temperature from CQPA AHU 2B on sept 19, 2020 at 7pm, at site MAIN? return data in a file
+Plan:
+#Task1: Retrieve the historical sensor data for "RETURN TEMP" from asset CQPA AHU 2B at site MAIN for the time range 2020-09-19T19:00:00 to 2020-09-19T19:15:00 (or the smallest available interval covering 7pm), and save the result to a JSON file.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file (e.g., cqpa_ahu_2b_return_temp_20200919_1900.json) containing the return temperature value(s) for CQPA AHU 2B at site MAIN at 7pm on Sept 19, 2020.
+
+#Task2: Read the JSON file produced in #S1, extract the return temperature value(s) and timestamp(s), and confirm the data corresponds to 7pm on 2020-09-19 for CQPA AHU 2B at site MAIN.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A verified summary of the return temperature reading(s) with timestamps, confirming the value for 7pm on Sept 19, 2020.
+
+#Task3: Format the verified return temperature data into a clean, human-readable output file (e.g., CSV or JSON) containing the asset, site, timestamp, and return temperature value.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A final output file (e.g., cqpa_ahu_2b_return_temp_result.csv) containing the return temperature for CQPA AHU 2B at site MAIN on 2020-09-19 at 7pm.

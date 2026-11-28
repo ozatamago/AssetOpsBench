@@ -1,0 +1,21 @@
+Question: list all the chillers at site MAIN
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and identify all chillers
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of all assets at site MAIN, filtered to show only the chillers (e.g., CHL-A100, CHL-X0, Chiller 6, Chiller 7) with their asset identifiers
+
+#Task2: Download historical sensor data for the identified chillers at site MAIN
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON files containing historical sensor data for each chiller identified in #S1, saved locally for further analysis
+
+#Task3: Analyze the downloaded chiller data for anomalies and performance issues
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly and performance summary for each chiller, highlighting any abnormal behavior or degradation
+
+#Task4: Generate prioritized work orders for chillers requiring maintenance based on the analysis
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A set of prioritized work orders (preventive or corrective) for the affected chillers, including recommended actions and scheduling

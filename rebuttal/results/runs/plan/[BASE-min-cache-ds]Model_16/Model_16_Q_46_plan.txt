@@ -1,0 +1,11 @@
+Question: retrieve the supply temperature data recorded last week for Chiller 3 (MAIN site)?
+Plan:
+#Task1: Determine the start and end timestamps for "last week" relative to the current date.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: The calculated start date and end date (ISO 8601 timestamps) covering last week.
+
+#Task2: Download the supply temperature sensor data for Chiller 3 at MAIN site for the time range from #S1.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing the supply temperature data for Chiller 3 at MAIN site for last week.

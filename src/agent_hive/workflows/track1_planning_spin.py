@@ -78,6 +78,13 @@ class NewPlanningWorkflow(Workflow):
         2. API の model_id 文字列 (例: ibm/slate-30m-english-rtrvr-v2)
         """
         import os
+        if os.getenv("EMBED_BACKEND", "").lower() == "local":
+            # Rebuttal runs: open local model instead of watsonx (see overrides/local_embedder.py)
+            import local_embedder
+            _emb = local_embedder.get_embedder()
+            self.watsonx_embed = lambda text, model_id=None: _emb(text)
+            self.embed_model_id = local_embedder.model_id()
+            return
         from ibm_watsonx_ai import Credentials
         from ibm_watsonx_ai.foundation_models import Embeddings
         from ibm_watsonx_ai.foundation_models.utils.enums import EmbeddingTypes
@@ -1574,16 +1581,21 @@ class NewPlanningWorkflow(Workflow):
         # - interpret SPIRAL fields briefly (status, can_answer_now, stop_index),
         # - build a DAG with the bare minimum number of tasks needed,
         # - and only make minimal changes if the current plan is already good.
+        # Rebuttal ablation SPIN-MinRule: SPIN_NO_MIN_RULE=1 removes the two plan-length instructions
+        # ("keep the plan minimal", "bare minimum number of tasks"). Edit-size wording stays.
+        _no_min = os.getenv("SPIN_NO_MIN_RULE", "0") == "1"
         rules = (
             "Repair rules:\n"
             "- Interpret the SPIRAL feedback as follows in your planning:\n"
             "  * status: how complete and correct the current answer is.\n"
-            "  * can_answer_now=True: you may safely stop planning and keep the plan minimal.\n"
-            "  * stop_index: earliest step index after which the plan already supports answering.\n"
+            + ("  * can_answer_now=True: you may safely stop planning.\n" if _no_min else
+               "  * can_answer_now=True: you may safely stop planning and keep the plan minimal.\n")
+            + "  * stop_index: earliest step index after which the plan already supports answering.\n"
             "- Use the SPIRAL evaluation feedback and the issues above to decide how to fix the plan.\n"
-            "- Construct the DAG using the bare minimum number of tasks required to satisfy the user question and constraints. "
-            "Avoid redundant or unnecessary tasks.\n"
-            "- Make the minimal changes necessary; if there is no problem, you MUST output the Original Plan as-is.\n"
+            + ("" if _no_min else
+               "- Construct the DAG using the bare minimum number of tasks required to satisfy the user question and constraints. "
+               "Avoid redundant or unnecessary tasks.\n")
+            + "- Make the minimal changes necessary; if there is no problem, you MUST output the Original Plan as-is.\n"
             # "- Output ONLY lines in this exact format (no extra prose):\n"
             # "  #TaskN: <one-line>\n"
             # "  #AgentN: <exact agent name>\n"
@@ -1825,13 +1837,30 @@ class NewPlanningWorkflow(Workflow):
         if max_prefix_steps is None:
             max_prefix_steps = len(planned_tasks)
 
-        # 2) Instantiate Simulator + Critic (simple: fresh per call)
-        sim = SimulatorAgent(
-            db_url=db_url,
-            system_prompt=SIMULATOR_SYSTEM_PROMPT,
-            max_similar_tasks=5,
-        )
-        critic = CriticAgent()  # uses few-shot rubric internally
+        # Rebuttal ablation SPIN-Sim: SPIN_NO_SIM=1 skips the simulator and uses the plan-only critic of
+        # the paper's SPIN-Sim (critic_agent_without_simulator), which judges whether the prefix suffices.
+        _no_sim = os.getenv("SPIN_NO_SIM", "0") == "1"
+        if _no_sim:
+            from agent_hive.workflows.critic_agent_without_simulator import CriticAgent as _PlanOnlyCritic
+            _agent_desc = ""
+            for _ii, _ag in enumerate(task.agents):
+                _agent_desc += f"\n({_ii + 1}) Agent name: {_ag.name}\nAgent description: {_ag.description}\n"
+            _planning_prompt = (
+                "You are an AI assistant tasked with creating a step-by-step plan to solve a complex problem "
+                "using the external agents provided.\n\nConstraints:\n- Only use the agents listed below.\n"
+                "- Produce a plan with fewer than 5 steps.\n- Include Task, Agent, Dependency, and ExpectedOutput for each step.\n"
+                f"\n## Here are the available agents: ##\n{_agent_desc}\n## Problem to solve: ##\n{user_question}"
+            )
+            sim = None
+            critic = _PlanOnlyCritic()
+        else:
+            # 2) Instantiate Simulator + Critic (simple: fresh per call)
+            sim = SimulatorAgent(
+                db_url=db_url,
+                system_prompt=SIMULATOR_SYSTEM_PROMPT,
+                max_similar_tasks=5,
+            )
+            critic = CriticAgent()  # uses few-shot rubric internally
 
         dag_prefix_for_critic: list[str] = []
         last_result: dict | None = None
@@ -1849,24 +1878,31 @@ class NewPlanningWorkflow(Workflow):
             )
             dag_prefix_for_critic.append(prefix_line)
 
-            # 3) Simulator: predict output for this step
-            predicted_output, input_tokens, generated_tokens = sim.run(
-                user_question=user_question,
-                task_description=pl_task.description,
-                agent_name=agent_name,
-                dag_prefix=dag_prefix_for_critic,
-            )
-            input_tokens_count+=input_tokens
-            generated_tokens_count+=generated_tokens
-            print(f"[Simulator] in_tok: {input_tokens}, out_tok: {generated_tokens}")
+            if _no_sim:
+                predicted_output = ""
+                critic_res, input_tokens, generated_tokens = critic.evaluate(
+                    user_question=user_question,
+                    planning_prompt=_planning_prompt,
+                    dag_prefix=dag_prefix_for_critic,
+                )
+            else:
+                # 3) Simulator: predict output for this step
+                predicted_output, input_tokens, generated_tokens = sim.run(
+                    user_question=user_question,
+                    task_description=pl_task.description,
+                    agent_name=agent_name,
+                    dag_prefix=dag_prefix_for_critic,
+                )
+                input_tokens_count+=input_tokens
+                generated_tokens_count+=generated_tokens
+                print(f"[Simulator] in_tok: {input_tokens}, out_tok: {generated_tokens}")
 
-
-            # 4) Critic: evaluate whether this prefix + answer is enough
-            critic_res, input_tokens, generated_tokens  = critic.evaluate(
-                user_question=user_question,
-                candidate_answer=predicted_output,
-                dag_prefix=dag_prefix_for_critic,
-            )
+                # 4) Critic: evaluate whether this prefix + answer is enough
+                critic_res, input_tokens, generated_tokens  = critic.evaluate(
+                    user_question=user_question,
+                    candidate_answer=predicted_output,
+                    dag_prefix=dag_prefix_for_critic,
+                )
             input_tokens_count+=input_tokens
             generated_tokens_count+=generated_tokens
             print(f"[Critic] in_tok: {input_tokens}, out_tok: {generated_tokens}")
@@ -2075,7 +2111,9 @@ class NewPlanningWorkflow(Workflow):
                 #    - Critic says Accomplished
                 #    - can_answer_now == True
                 if (status == "Accomplished" or status=="Partially accomplished") and can_answer_now:
-                    final_plan=truncated_plan
+                    # Rebuttal ablation SPIN-NoTrunc: SPIN_NO_TRUNC=1 keeps the full accepted plan.
+                    if os.getenv("SPIN_NO_TRUNC", "0") != "1":
+                        final_plan=truncated_plan
                     print("[SPIRAL] Plan accepted.")
                     break
 
@@ -2126,7 +2164,9 @@ class NewPlanningWorkflow(Workflow):
         if save_plan:
             RESULT_DIR = "/home/track1_result/"
             PLAN_DIR = RESULT_DIR + "plan/"
-            plan_subdir = os.path.join(PLAN_DIR, f"[SPIN]Model_{self.llm}")
+            # RUN_TAG (default "SPIN") keeps rebuttal runs out of the paper's folder.
+            plan_subdir = os.path.join(PLAN_DIR, f"[{os.getenv('RUN_TAG', 'SPIN')}]Model_{self.llm}")
+            os.makedirs(plan_subdir, exist_ok=True)
             saved_plan_prefix = os.path.join(plan_subdir, f"Model_{self.llm}_Q_{qid}_plan")
             saved_plan_filename_final = saved_plan_prefix + ".txt"
 
@@ -2171,7 +2211,11 @@ class NewPlanningWorkflow(Workflow):
             if selected_agent is None:
                 selected_agent = task.agents[0]
 
-            dependency = "None"
+            # Rebuttal runs: USE_DEP_CONTEXT=1 keeps the declared dependencies so that executors
+            # receive the outputs of earlier steps (context sharing). The default 0 keeps the
+            # paper's configuration, which discards them.
+            if os.getenv("USE_DEP_CONTEXT", "0") != "1":
+                dependency = "None"
             context = []
             if dependency != "None":
                 try:

@@ -1,0 +1,16 @@
+Question: Assuming that the current date is 2018-01-02, can you predict next work order probability for me for equipment CWC04009 using predict_next_work_order_probability function?
+Plan:
+#Task1: Retrieve historical work order data for equipment CWC04009 using the WorkOrder Agent
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A dataset or summary of historical work orders for CWC04009, including timestamps and work order details
+
+#Task2: Retrieve sensor and asset metadata for CWC04009 to support probability prediction
+#Agent2: IoT Data Download
+#Dependency2: None
+#ExpectedOutput2: Asset details, sensor list, and historical sensor data/metadata for CWC04009
+
+#Task3: Compute the next work order probability for CWC04009 by executing predict_next_work_order_probability on the historical work order and sensor data
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: The predicted next work order probability value for CWC04009 (a numeric probability), with supporting analysis

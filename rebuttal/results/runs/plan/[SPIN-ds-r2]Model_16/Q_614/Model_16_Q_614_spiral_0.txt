@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Retrieve the list of assets at site MAIN and confirm the asset details for Chiller 6, including its purge unit and associated sensors.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at MAIN site with Chiller 6 identified, including its purge unit and available sensor tags/metadata.
+
+#Task2: Identify the failure mode "excess purge" for Chiller 6 and determine the relevant sensors and their expected temporal behavior for early detection.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A mapping of the excess purge failure mode to relevant sensors (e.g., purge counter, purge duration, pressure/temperature) and the expected temporal behavior/signature for early detection.
+
+#Task3: Download historical sensor data for the identified relevant sensors of Chiller 6 at MAIN site over a representative time window.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: Historical sensor data files (JSON) for the relevant purge-related sensors of Chiller 6 at MAIN site.
+
+status: Not accomplished
+can_answer_now:False

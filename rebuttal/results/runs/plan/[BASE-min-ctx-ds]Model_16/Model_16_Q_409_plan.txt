@@ -1,0 +1,21 @@
+Question: Get the daily count of alert, anomaly and work order event for the May 2020 for equipment CWC04009.
+Plan:
+#Task1: Retrieve the historical sensor data and metadata for equipment CWC04009 for May 2020 (2020-05-01T00:00:00 to 2020-05-31T23:59:59)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing the May 2020 sensor data and asset metadata for CWC04009
+
+#Task2: Analyze the retrieved CWC04009 data to detect anomalies and alert events, and produce a daily count of anomalies and alerts for each day in May 2020
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Daily counts of anomaly and alert events for CWC04009 for each day in May 2020
+
+#Task3: Retrieve the work order events for equipment CWC04009 for May 2020 and produce a daily count of work order events for each day in May 2020
+#Agent3: WorkOrder Agent
+#Dependency3: None
+#ExpectedOutput3: Daily counts of work order events for CWC04009 for each day in May 2020
+
+#Task4: Combine the daily anomaly/alert counts and daily work order counts into a single consolidated daily event count table for CWC04009 for May 2020
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Consolidated table of daily counts of alert, anomaly, and work order events for CWC04009 for each day in May 2020

@@ -1,0 +1,16 @@
+Question: What are the failure modes of Chiller 6 at MAIN site that can be identified by analyzing the data from the available sensors?
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and confirm Chiller 6 is present, then download the historical sensor data for Chiller 6 at MAIN site
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the historical sensor data and metadata for Chiller 6 at MAIN site
+
+#Task2: List all failure modes of Chiller 6 and identify the relevant sensors that can monitor each failure mode
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes for Chiller 6 mapped to their relevant monitoring sensors
+
+#Task3: Analyze the downloaded sensor data for anomalies and abnormal behavior in the sensors relevant to the identified failure modes, and determine which failure modes are identifiable from the available sensor data
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: An analysis report indicating which relevant sensors show abnormal behavior and the specific failure modes of Chiller 6 that can be identified from the available sensor data

@@ -1,0 +1,24 @@
+stop_index: 4
+
+truncated_plan: #Task1: Download historical sensor data for Chiller 9 at site MAIN for the week of 2020-04-27, including energy/power consumption and related operating parameters (e.g., chilled water leaving/return temperature, evaporator leaving water temperature).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing Chiller 9 sensor data and metadata for the week of 2020-04-27 at MAIN.
+
+#Task2: Analyze the downloaded time-series data to characterize Chiller 9's energy usage patterns and identify any anomalies or data quality issues.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A summary of energy usage patterns, detected anomalies, and data quality findings for Chiller 9.
+
+#Task3: Forecast Chiller 9's energy usage for the next week using the analyzed historical data.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: A one-week-ahead energy usage forecast for Chiller 9 with confidence intervals.
+
+#Task4: Generate a preventive maintenance work order for Chiller 9 based on the forecasted energy usage and any detected anomalies.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized work order with recommended actions for Chiller 9.
+
+status: Not accomplished
+can_answer_now:False

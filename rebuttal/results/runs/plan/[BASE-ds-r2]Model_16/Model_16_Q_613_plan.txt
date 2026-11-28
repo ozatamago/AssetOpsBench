@@ -1,0 +1,21 @@
+Question: Generate an anomaly detection recipe for detecting compressor motor failure for Chiller 6 at MAIN site.
+Plan:
+#Task1: Retrieve the list of failure modes for Chiller 6 at MAIN site and identify the sensors relevant to compressor motor failure.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 6, the sensors relevant to compressor motor failure, and the temporal behavior of the associated sensor signals.
+
+#Task2: Download historical sensor data for Chiller 6 at MAIN site for the sensors identified in #S1.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing historical sensor data for the relevant sensors of Chiller 6 at MAIN site.
+
+#Task3: Analyze the downloaded time-series data to detect anomalies associated with compressor motor failure and select an appropriate detection model.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly detection recipe including the selected model, context length, and anomaly detection results for Chiller 6 compressor motor failure.
+
+#Task4: Generate a preventive work order for Chiller 6 at MAIN site based on the detected anomalies and recipe.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A preventive work order for Chiller 6 at MAIN site with recommended inspection and corrective actions for compressor motor failure.

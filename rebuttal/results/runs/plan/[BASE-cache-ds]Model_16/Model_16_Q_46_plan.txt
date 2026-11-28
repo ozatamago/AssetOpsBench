@@ -1,0 +1,16 @@
+Question: retrieve the supply temperature data recorded last week for Chiller 3 (MAIN site)?
+Plan:
+#Task1: Determine the date range for last week (start and end timestamps) to use for retrieving Chiller 3 supply temperature data at the MAIN site.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Start and end timestamps for last week (e.g., 2016-07-07T00:00:00-04:00 to 2016-07-14T00:00:00-04:00).
+
+#Task2: Download the supply temperature sensor data for Chiller 3 at the MAIN site for the date range determined in #S1.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing the supply temperature time-series data for Chiller 3 at the MAIN site for last week.
+
+#Task3: Analyze the downloaded supply temperature data for anomalies and summarize the recorded values.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: A summary report of the supply temperature data, including detected anomalies and key statistics.

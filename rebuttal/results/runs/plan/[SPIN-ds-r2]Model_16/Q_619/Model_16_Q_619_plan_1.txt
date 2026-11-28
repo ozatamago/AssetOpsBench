@@ -1,0 +1,21 @@
+Question: When the Liquid Refrigerant Evaporator Temperature of Chiller 6 at MAIN site drops, what failure is most likely to occur?
+Plan:
+#Task1: Identify the failure mode associated with a drop in Liquid Refrigerant Evaporator Temperature for Chiller 6 and the relevant monitoring sensors
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: Ranked list of candidate failure modes linked to a drop in Liquid Refrigerant Evaporator Temperature for Chiller 6, with the most likely failure identified and the relevant monitoring sensors and expected temporal behavior
+
+#Task2: Retrieve historical sensor data for Chiller 6 at MAIN site for "Liquid Refrigerant Evaporator Temperature" and the relevant sensors identified in #S1
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON file containing historical time-series data for Liquid Refrigerant Evaporator Temperature and the relevant sensors for Chiller 6 at MAIN site
+
+#Task3: Analyze the retrieved time-series data to detect anomalies and confirm the drop pattern in Liquid Refrigerant Evaporator Temperature and its correlation with the most likely failure mode
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly detection report confirming the drop in Liquid Refrigerant Evaporator Temperature and its correlation with the most likely failure mode
+
+#Task4: Generate a work order for the most likely failure with recommended corrective actions
+#Agent4: WorkOrder Agent
+#Dependency4: #S1, #S3
+#ExpectedOutput4: Work order detailing the most likely failure, priority, and recommended preventive/corrective actions for Chiller 6 at MAIN site

@@ -1,0 +1,21 @@
+Question: I would like to predict the next work order probability for the equipment labeled as CWC04013.
+Plan:
+#Task1: Retrieve historical sensor data and metadata for equipment CWC04013, including all available sensor readings and asset details.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing historical sensor data and metadata for CWC04013.
+
+#Task2: Identify relevant failure modes and sensors for CWC04013 and determine which sensor signals are most predictive of work orders.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes, mapped relevant sensors, and prioritized sensor signals for CWC04013.
+
+#Task3: Analyze the retrieved sensor data for anomalies and forecast near-term sensor behavior to estimate degradation trends.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: Anomaly report and short-term forecast of key sensor signals for CWC04013.
+
+#Task4: Compute the probability of the next work order for CWC04013 based on anomaly findings, forecasts, and failure mode relevancy.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A predicted probability value for the next work order for CWC04013 with supporting rationale.

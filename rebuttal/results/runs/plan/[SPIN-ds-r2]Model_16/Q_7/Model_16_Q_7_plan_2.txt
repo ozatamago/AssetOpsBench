@@ -1,0 +1,16 @@
+Question: Download the metadata for Chiller 3 at the MAIN facility.
+Plan:
+#Task1: Retrieve the list of assets at the MAIN facility to confirm the identifier for Chiller 3
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at the MAIN facility including the asset identifier for Chiller 3
+
+#Task2: Download the metadata for Chiller 3 at the MAIN facility using the confirmed asset identifier
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: The metadata content for Chiller 3 at the MAIN facility (asset details, sensor list, and equipment attributes), not just a temporary file path
+
+#Task3: Read the downloaded metadata JSON file for Chiller 3 and extract its properties
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: The parsed metadata properties for Chiller 3 at the MAIN facility presented in the response

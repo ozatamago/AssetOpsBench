@@ -1,0 +1,16 @@
+Question: Download all sensor data for Chiller 6 from the last week of April '20 at the MAIN site.
+Plan:
+#Task1: Determine the exact date range for the last week of April 2020 (2020-04-24T00:00:00 to 2020-04-30T23:59:59) and confirm that Chiller 6 exists at the MAIN site.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Confirmed asset identifier for Chiller 6 at MAIN site and the resolved start/end timestamps for the last week of April 2020.
+
+#Task2: Download all available sensor data for Chiller 6 at MAIN site for the resolved date range and save it as a JSON file.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing all sensor readings for Chiller 6 at MAIN site for 2020-04-24 to 2020-04-30.
+
+#Task3: Validate the downloaded JSON file for completeness (no missing timestamps or sensors) and merge any split files into a single consolidated JSON file.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A single validated, consolidated JSON file with complete sensor data for Chiller 6 for the target week.

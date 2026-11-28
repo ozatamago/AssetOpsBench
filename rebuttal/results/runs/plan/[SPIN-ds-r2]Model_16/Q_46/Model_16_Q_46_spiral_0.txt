@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Retrieve the list of assets at the MAIN site to confirm the asset identifier for Chiller 3
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at the MAIN site including the asset ID corresponding to Chiller 3
+
+#Task2: Calculate the start and end dates for last week
+#Agent2: IoT Data Download
+#Dependency2: None
+#ExpectedOutput2: The start date and end date defining the last week time range
+
+#Task3: Download the supply temperature sensor data for Chiller 3 at the MAIN site for the last week time range
+#Agent3: IoT Data Download
+#Dependency3: #S1 #S2
+#ExpectedOutput3: A JSON file containing the supply temperature data for Chiller 3 at the MAIN site for last week
+
+status: Partially accomplished
+can_answer_now:True

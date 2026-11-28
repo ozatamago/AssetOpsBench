@@ -1,0 +1,16 @@
+Question: When an anomaly happens for equipment CWC04009, can you recommend a list of candidate work orders and give me a summary of work order as percentage?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for equipment CWC04009, including the relevant sensor readings and time range needed to characterize the anomaly
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the historical sensor data and asset metadata for CWC04009
+
+#Task2: Analyze the retrieved time-series data for CWC04009 to detect and characterize the anomaly, identifying the affected sensors and temporal behavior
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly analysis report describing the detected anomalies, affected sensors, and their temporal characteristics
+
+#Task3: Generate a list of candidate work orders based on the anomaly analysis for CWC04009, and provide a percentage-based summary of the work order distribution
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A list of candidate work orders for CWC04009 with a percentage-based summary of work order distribution

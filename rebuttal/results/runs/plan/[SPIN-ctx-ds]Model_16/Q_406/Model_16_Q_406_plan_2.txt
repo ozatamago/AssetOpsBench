@@ -1,0 +1,11 @@
+Question: Get the summary of the events of equipment CWC04009 for the June of 2020 and provide a summary based on the event group.
+Plan:
+#Task1: Retrieve the list of sites and confirm the site containing asset CWC04009, then download the historical sensor data and metadata for CWC04009 for the period 2020-06-01T00:00:00 to 2020-06-30T23:59:59.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the June 2020 historical sensor data and metadata for asset CWC04009.
+
+#Task2: Analyze the downloaded June 2020 time-series data for CWC04009 to detect anomalies and event groups, and produce a summary of the events grouped by event type.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A summary of detected events for CWC04009 in June 2020, organized by event group.

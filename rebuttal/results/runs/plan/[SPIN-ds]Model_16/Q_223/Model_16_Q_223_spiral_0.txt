@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Download and prepare the sensor data for 'Chiller 9 Condenser Water Flow' from the file 'data/tsfm_test_data/chiller9_tsad-small.csv', and identify the relevant failure modes and sensors associated with Chiller 9.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A cleaned JSON file containing the 'Chiller 9 Condenser Water Flow' time-series data, along with a list of relevant failure modes and sensors for Chiller 9.
+
+#Task2: Analyze the prepared time-series data for anomalies in 'Chiller 9 Condenser Water Flow' and forecast the next 24 hours of values.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report and a 24-hour forecast for 'Chiller 9 Condenser Water Flow'.
+
+#Task3: Based on the anomaly and forecast results, generate a prioritized work order for Chiller 9 to address any detected issues.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A work order with recommended corrective or preventive actions for Chiller 9.
+
+status: Not accomplished
+can_answer_now:False

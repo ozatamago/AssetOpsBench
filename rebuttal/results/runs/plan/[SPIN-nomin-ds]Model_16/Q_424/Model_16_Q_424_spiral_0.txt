@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Retrieve all corrective work orders for Chiller 9 (equipment ID CWC04009) covering the years 2017, 2018, and 2019, including work order IDs, dates, descriptions, and failure details
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A list of corrective work orders for CWC04009 from 2017–2019 with their IDs, timestamps, descriptions, and associated failure/asset details
+
+#Task2: Analyze the retrieved work orders to group them into bundles where each bundle contains at least two work orders and all work orders within a bundle fall within a two-week window
+#Agent2: WorkOrder Agent
+#Dependency2: #S1
+#ExpectedOutput2: A set of candidate bundles, each with the work order IDs it contains, the bundle date range (≤ two weeks), and the count of work orders per bundle
+
+#Task3: For each candidate bundle, provide detailed bundle information including the work orders included, their dates, the maintenance actions required, and a prioritized recommendation for scheduling the bundled maintenance
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A detailed description of each bundle (work order IDs, dates, actions, prioritization, and scheduling recommendation) for Chiller 9 / CWC04009
+
+status: Accomplished
+can_answer_now:True

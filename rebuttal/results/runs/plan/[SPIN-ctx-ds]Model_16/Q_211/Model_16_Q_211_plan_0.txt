@@ -1,0 +1,21 @@
+Question: Find a model for energy forecasting.
+Plan:
+#Task1: Download historical sensor data for the target chiller asset (e.g., CU02004 at SiteX) including power input and relevant temperature readings for the desired time range
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing historical time-series data for the specified asset and sensors
+
+#Task2: Identify the relevant sensors and failure modes that influence energy consumption for the target chiller
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: A list of relevant sensors and associated failure modes affecting energy consumption
+
+#Task3: Analyze the downloaded time-series data, detect anomalies, and select/forecast an appropriate energy forecasting model
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A recommended forecasting model with anomaly report and forecast results for the target asset
+
+#Task4: Generate a work order for any detected anomalies or maintenance actions required to support reliable energy forecasting
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized work order with recommended preventive/corrective actions

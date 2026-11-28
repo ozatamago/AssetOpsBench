@@ -1,0 +1,21 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use parameter 'Timestamp' as a timestamp. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+Plan:
+#Task1: Download and prepare the historical sensor data for Chiller 9 from 'chiller9_annotated_small_test.csv', using 'Timestamp' as the timestamp and including the target 'Chiller 9 Condenser Water Flow' plus the input parameters 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A cleaned JSON/CSV dataset containing the Timestamp column, the target 'Chiller 9 Condenser Water Flow', and all nine specified input parameters, ready for time series analysis.
+
+#Task2: Forecast the next 24 hours of 'Chiller 9 Condenser Water Flow' using the prepared dataset, treating 'Timestamp' as the time index and the nine specified parameters as exogenous inputs
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A forecast of 'Chiller 9 Condenser Water Flow' for the next 24 hours, including predicted values and any anomaly or confidence information produced by the model.
+
+#Task3: Analyze the forecast results and historical 'Chiller 9 Condenser Water Flow' data to identify anomalies or abnormal flow behavior and determine relevant failure modes for Chiller 9
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of potential failure modes for Chiller 9 associated with the observed/forecasted condenser water flow behavior, with the relevant sensors prioritized for monitoring each failure.
+
+#Task4: Generate a preventive or corrective work order for Chiller 9 based on the identified anomalies and failure modes from the forecast analysis
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order (with priority, recommended actions, and scheduling) for inspecting and maintaining Chiller 9 condenser water flow-related components.

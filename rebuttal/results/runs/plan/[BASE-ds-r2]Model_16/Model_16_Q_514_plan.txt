@@ -1,0 +1,21 @@
+Question: Can you detect any anomalies in Chiller 9's Condenser Water Flow in the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and confirm Chiller 9's asset identifier, then download the historical sensor data for "Condenser Water Flow" for Chiller 9 at MAIN for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the timestamped "Condenser Water Flow" readings for Chiller 9 at MAIN covering the week of 2020-04-27.
+
+#Task2: Analyze the downloaded Condenser Water Flow time-series data for Chiller 9 and identify any anomalies during the week of 2020-04-27.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A report listing detected anomalies (with timestamps and severity) in Chiller 9's Condenser Water Flow for the week of 2020-04-27, or a statement that no anomalies were found.
+
+#Task3: If anomalies are detected, determine the potential failure modes associated with abnormal Condenser Water Flow for Chiller 9 and the relevant sensors to monitor.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of candidate failure modes linked to the detected Condenser Water Flow anomalies and the recommended sensors for monitoring them.
+
+#Task4: Based on the detected anomalies and identified failure modes, generate a prioritized work order for inspecting and correcting the issue on Chiller 9 at MAIN.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A generated work order (with priority, recommended actions, and rationale) for addressing the Condenser Water Flow anomalies on Chiller 9 at MAIN.

@@ -1,0 +1,16 @@
+Question: Here is an output of anomaly model in file with absolute path '/tmp/tsad_conformal.csv', can you check if there are any anomalies, and do you think I should create a work order after reviewing the anomalies?
+Plan:
+#Task1: Analyze the time-series data in '/tmp/tsad_conformal.csv' to detect and report any anomalies.
+#Agent1: Time Series Analytics and Forecasting
+#Dependency1: None
+#ExpectedOutput1: A summary of detected anomalies including timestamps, affected metrics, and anomaly severity.
+
+#Task2: Review the detected anomalies and determine the potential failure modes and relevant sensors associated with them.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A mapping of the anomalies to potential failure modes and the prioritized sensors for monitoring.
+
+#Task3: Based on the anomaly review and failure mode analysis, recommend whether a work order should be created and, if so, generate the appropriate work order.
+#Agent3: WorkOrder Agent
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A recommendation on whether to create a work order, and if applicable, a generated work order with priority, actions, and affected equipment.

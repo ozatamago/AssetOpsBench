@@ -1,0 +1,16 @@
+Question: Provide some sensors of asset Wind Turbine.
+Plan:
+#Task1: Retrieve the list of assets at the site containing the Wind Turbine to confirm the asset identifier and available sensor metadata
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Asset list including the Wind Turbine asset identifier and its associated sensor/metadata details
+
+#Task2: Download the sensor data and metadata for the Wind Turbine asset to identify its available sensors
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON file containing the Wind Turbine sensor data and metadata, from which the available sensor names can be extracted
+
+#Task3: Extract and list the sensor names/properties from the downloaded Wind Turbine JSON file
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A list of sensors (e.g., wind speed, rotor speed, power output, vibration) available for the Wind Turbine asset

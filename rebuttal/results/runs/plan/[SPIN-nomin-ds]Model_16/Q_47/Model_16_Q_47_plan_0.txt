@@ -1,0 +1,16 @@
+Question: list all the chillers at site MAIN
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and identify all chillers
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of all assets at site MAIN, filtered to show only the chillers (e.g., CHL-A100, CHL-X0, Chiller 6, Chiller 7)
+
+#Task2: For each identified chiller, retrieve its asset details and metadata to confirm it is a chiller
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Confirmed asset details and metadata for each chiller at site MAIN, including asset names and types
+
+#Task3: Compile and return the final list of all chillers at site MAIN
+#Agent3: IoT Data Download
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A consolidated, deduplicated list of all chillers located at site MAIN

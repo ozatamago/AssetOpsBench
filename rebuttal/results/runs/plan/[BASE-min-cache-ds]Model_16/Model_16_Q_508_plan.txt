@@ -1,0 +1,16 @@
+Question: Have there been any anomalies in Chiller 6's performance metrics from the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Download Chiller 6 performance metric sensor data at site MAIN for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing historical sensor data for Chiller 6 performance metrics at MAIN for the specified week
+
+#Task2: Analyze the downloaded Chiller 6 performance metric time-series data for anomalies
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Anomaly detection report identifying any anomalies in Chiller 6's performance metrics during the week of 2020-04-27
+
+#Task3: Generate a work order for Chiller 6 at MAIN based on the detected anomalies
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: Work order with recommended corrective/preventive actions for Chiller 6 addressing the detected anomalies

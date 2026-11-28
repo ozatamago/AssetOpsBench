@@ -1,0 +1,26 @@
+Question: I am using historical work order information upto end of June 2020 for prioritizing maintenance. Which work orders should I prioritize first for Chiller 9 with equipment ID CWC04009 in July 2020?
+Plan:
+#Task1: Retrieve all historical work orders for Chiller 9 (equipment ID CWC04009) up to end of June 2020, including their status, priority, and associated failure/anomaly details
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A structured list of historical work orders for CWC04009 with dates, priorities, statuses, and failure descriptions
+
+#Task2: Identify the failure modes of Chiller 9 and the relevant sensors that can detect them, along with the temporal behavior of key sensor signals for those failures
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: A mapping of failure modes for Chiller 9 to relevant sensors and their expected temporal behavior
+
+#Task3: Download historical sensor data for CWC04009 at its site for the relevant sensors identified in #S2, covering the period up to end of June 2020
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: JSON files containing historical sensor data for the identified sensors of CWC04009
+
+#Task4: Analyze the downloaded sensor data for anomalies and degradation trends in the relevant signals to assess current asset health
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S3
+#ExpectedOutput4: Anomaly detection and trend analysis results highlighting degraded or anomalous sensor behavior for CWC04009
+
+#Task5: Prioritize and generate the recommended work orders for Chiller 9 for July 2020 based on historical work orders, failure mode relevancy, and detected anomalies
+#Agent5: WorkOrder Agent
+#Dependency5: #S1, #S2, #S4
+#ExpectedOutput5: A prioritized list of recommended work orders for CWC04009 for July 2020 with justification for prioritization

@@ -1,0 +1,21 @@
+Question: Using your knowledge of the industrial asset, can you suggest me a work order for alert RUL0014 with the context of 'Chiller - Cooling Substance Delta T Low' for closed-loop water-cool chiller its load is higher than the upper bound?
+Plan:
+#Task1: Retrieve the details of alert RUL0014 and the associated asset/site context, including the closed-loop water-cool chiller's load data and the "Chiller - Cooling Substance Delta T Low" condition, to confirm the load is above the upper bound.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON containing alert RUL0014 metadata, asset/site identifiers, and historical sensor data (e.g., cooling substance delta T, load) confirming load exceeds the upper bound.
+
+#Task2: Identify the failure modes and relevant sensors associated with "Chiller - Cooling Substance Delta T Low" for the identified chiller, and determine the likely root cause given the high load condition.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: List of candidate failure modes, prioritized relevant sensors, and the most probable root cause explanation for the low delta T under high load.
+
+#Task3: Analyze the retrieved sensor data to detect anomalies and confirm the low delta T pattern relative to the high load condition.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1
+#ExpectedOutput3: Anomaly detection report and time-series summary confirming the low delta T behavior and its correlation with the elevated load.
+
+#Task4: Generate a prioritized work order for alert RUL0014 with recommended preventive/corrective actions based on the identified root cause and anomaly findings.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2 #S3
+#ExpectedOutput4: A work order (with priority, recommended actions, and bundling suggestions) addressing the "Chiller - Cooling Substance Delta T Low" alert for the closed-loop water-cool chiller under high load.

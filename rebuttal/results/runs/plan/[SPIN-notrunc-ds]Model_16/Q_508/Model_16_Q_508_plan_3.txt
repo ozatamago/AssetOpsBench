@@ -1,0 +1,11 @@
+Question: Have there been any anomalies in Chiller 6's performance metrics from the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and confirm Chiller 6 is present, then download the historical sensor data for Chiller 6 for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00), including performance metrics such as power input, chilled water leaving/return temperature, and efficiency.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing Chiller 6 sensor and performance metric data at MAIN for the week of 2020-04-27.
+
+#Task2: Analyze the downloaded Chiller 6 data for the week of 2020-04-27 to detect anomalies in the performance metrics (power input, chilled water leaving/return temperature, efficiency) and report whether any anomalies occurred, with timestamps and affected metrics.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report stating whether anomalies were found in Chiller 6's performance metrics during the week of 2020-04-27, listing timestamps and affected metrics for any anomalies detected.

@@ -1,0 +1,16 @@
+Question: List all installed sensors of asset Chiller 6 at MAIN site.
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and confirm the asset identifier for Chiller 6
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at site MAIN including the confirmed asset identifier for Chiller 6
+
+#Task2: Download the asset details and metadata for Chiller 6 at site MAIN, including its installed sensors
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Asset details and metadata for Chiller 6 containing the list of all installed sensors
+
+#Task3: Extract and list all installed sensors of Chiller 6 from the retrieved asset metadata
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A complete list of all installed sensors of asset Chiller 6 at site MAIN

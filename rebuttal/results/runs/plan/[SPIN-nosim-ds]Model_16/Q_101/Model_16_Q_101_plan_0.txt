@@ -1,0 +1,21 @@
+Question: List all failure modes of asset Chiller.
+Plan:
+#Task1: Retrieve the list of all failure modes for asset Chiller
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A complete list of failure modes associated with asset Chiller
+
+#Task2: For each failure mode identified, determine the relevant sensors that can be used to monitor it
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A mapping of each failure mode of Chiller to its relevant monitoring sensors
+
+#Task3: Download historical sensor data for the relevant sensors of Chiller
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: Historical sensor data files (JSON) for the relevant sensors of Chiller
+
+#Task4: Analyze the downloaded sensor data for anomalies corresponding to the identified failure modes
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S3
+#ExpectedOutput4: Anomaly detection results indicating which failure modes are evidenced in the sensor data

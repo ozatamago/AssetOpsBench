@@ -1,0 +1,11 @@
+Question: how much power was CQPA AHU 1 (MAIN site) using on 6/14/20?
+Plan:
+#Task1: Retrieve historical power sensor data for CQPA AHU 1 at MAIN site for 6/14/20, first listing assets at MAIN site to confirm the exact asset identifier for CQPA AHU 1 and identifying the available power sensor, then downloading the power readings for the full day of 6/14/20
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing power consumption readings for CQPA AHU 1 at MAIN site for the full day of 6/14/20, including the confirmed asset identifier and power sensor name used, or a clear indication of the correct asset/site/sensor identifiers if the initial query returns no data
+
+#Task2: Analyze the retrieved power data to compute total and average power usage for CQPA AHU 1 on 6/14/20, explicitly reporting if the data is empty or missing
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Summary of total power consumption (kWh) and average power (kW) for CQPA AHU 1 on 6/14/20, with explicit handling of any missing or empty data

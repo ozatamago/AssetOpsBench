@@ -1,0 +1,21 @@
+Question: List all failure modes of Chiller 6 at MAIN site that can be detected by temperature sensors.
+Plan:
+#Task1: Retrieve all failure modes of Chiller 6 at MAIN site and identify which are detectable by temperature sensors
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes of Chiller 6 that can be detected by temperature sensors, including the relevant temperature sensors mapped to each failure mode
+
+#Task2: Download historical temperature sensor data for Chiller 6 at MAIN site
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Historical sensor data (JSON) for the temperature sensors identified in #S1 for Chiller 6 at MAIN site
+
+#Task3: Analyze the downloaded temperature sensor data for anomalies corresponding to the identified failure modes
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly detection results for each temperature sensor, indicating which failure modes show detectable signatures in the data
+
+#Task4: Generate a work order for any confirmed failure modes detected via temperature sensors
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized work order with recommended corrective actions for the detected failure modes of Chiller 6 at MAIN site

@@ -1,0 +1,16 @@
+Question: Are there any anomalies detected in Chiller 9's Tonnage in the week of 2020-04-27 at the MAIN site?
+Plan:
+#Task1: Retrieve the list of assets at the MAIN site and confirm Chiller 9's asset identifier, then download the historical sensor data for Chiller 9's Tonnage for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing Chiller 9's Tonnage time-series data for the week of 2020-04-27 at the MAIN site.
+
+#Task2: Analyze the downloaded Tonnage time-series data for Chiller 9 and detect any anomalies during the week of 2020-04-27.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report listing any detected anomalies (with timestamps and severity) in Chiller 9's Tonnage for the specified week, or a statement that none were found.
+
+#Task3: If anomalies are detected, create a corrective work order for Chiller 9 at the MAIN site describing the Tonnage anomalies and recommended inspection actions.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A generated work order (or confirmation) for Chiller 9 addressing the detected Tonnage anomalies, including priority and recommended actions.

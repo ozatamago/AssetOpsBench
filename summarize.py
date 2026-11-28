@@ -510,7 +510,12 @@ def get_watsonx_embedder_for_summary() -> Callable[[str], list[float]]:
     """
     global _WX_EMBED_FN
     if _WX_EMBED_FN is None:
-        _WX_EMBED_FN = _init_watsonx_embedder_from_env_for_summary()
+        if os.getenv("EMBED_BACKEND", "").lower() == "local":
+            # Rebuttal runs: open local model instead of watsonx (see overrides/local_embedder.py)
+            import local_embedder
+            _WX_EMBED_FN = local_embedder.get_embedder()
+        else:
+            _WX_EMBED_FN = _init_watsonx_embedder_from_env_for_summary()
     return _WX_EMBED_FN
 
 def build_task_summary(user_question: str,

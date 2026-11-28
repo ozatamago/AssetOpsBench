@@ -1,0 +1,21 @@
+Question: Since we know 80% of alerts are likely spurious, can you identify the meaningful 20% for further analysis for any chillers?
+Plan:
+#Task1: Retrieve historical sensor data for all chillers, including temperature, pressure, power, and vibration readings, to enable anomaly detection
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON files containing historical sensor data for all chillers
+
+#Task2: Analyze the retrieved sensor data to detect anomalies and filter out spurious alerts, identifying the meaningful 20% of alerts
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: List of meaningful anomalies/alerts for each chiller with timestamps and affected sensors
+
+#Task3: Map the identified meaningful anomalies to relevant failure modes and sensors for each chiller
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: Mapping of meaningful anomalies to potential failure modes and prioritized sensors for further analysis
+
+#Task4: Generate work orders for the meaningful anomalies requiring further inspection or maintenance
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: Work orders created for chillers with meaningful anomalies, including recommended actions and priorities

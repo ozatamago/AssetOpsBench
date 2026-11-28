@@ -1,0 +1,21 @@
+Question: How can I analyze anomalies across multiple KPIs to better diagnose the root cause of these issues?
+Plan:
+#Task1: Retrieve historical sensor data for the target asset across all relevant KPIs (e.g., chilled water leaving/return temp, power input, efficiency) for the analysis window
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing time-series values for all relevant KPIs of the target asset over the specified time window
+
+#Task2: Identify the failure modes and the sensors/KPIs relevant to diagnosing those failure modes for the target asset
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: A list of candidate failure modes and their mapped relevant sensors/KPIs to guide cross-KPI anomaly correlation
+
+#Task3: Perform anomaly detection across the multiple KPIs in the retrieved data and correlate anomalies to identify the likely root cause
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: An anomaly report highlighting cross-KPI anomaly patterns and the most probable root-cause failure mode
+
+#Task4: Generate a prioritized work order with recommended corrective/preventive actions based on the diagnosed root cause
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order with priority, recommended actions, and diagnostic summary for the identified root cause

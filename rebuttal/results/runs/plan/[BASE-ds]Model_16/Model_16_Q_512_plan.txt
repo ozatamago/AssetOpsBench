@@ -1,0 +1,16 @@
+Question: Has any anomaly been detected in Chiller 6's Return Temperature in the week of 2020-04-27 at the MAIN site?
+Plan:
+#Task1: Retrieve the asset details and download the historical sensor data for Chiller 6's Return Temperature at the MAIN site for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-03T23:59:59).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the Return Temperature time-series data for Chiller 6 at the MAIN site for the specified week.
+
+#Task2: Analyze the downloaded Return Temperature time-series data to detect any anomalies during the week of 2020-04-27.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report indicating whether anomalies were found in Chiller 6's Return Temperature, including timestamps and severity of any detected anomalies.
+
+#Task3: If anomalies are detected, generate a corrective work order for Chiller 6 at the MAIN site based on the anomaly findings.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A work order (or recommendation) for inspecting/maintaining Chiller 6, referencing the detected Return Temperature anomalies.

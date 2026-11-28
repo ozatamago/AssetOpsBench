@@ -1,0 +1,21 @@
+Question:  If compressor overheating occurs for Chiller 6 at MAIN site, which sensor should be prioritized for monitoring this specific failure?
+Plan:
+#Task1: Identify the failure modes of Chiller 6 at MAIN site and determine the relevant sensors for monitoring compressor overheating, including which sensor should be prioritized.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 6, the relevant sensors mapped to compressor overheating, and the single prioritized sensor recommended for monitoring this specific failure.
+
+#Task2: Retrieve the historical sensor data for Chiller 6 at MAIN site for the prioritized sensor identified in #S1.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Downloaded historical sensor data (JSON) for the prioritized sensor of Chiller 6 at MAIN site.
+
+#Task3: Analyze the retrieved time-series data for anomalies and abnormal behavior in the prioritized sensor to validate its relevance to compressor overheating.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly analysis report for the prioritized sensor, confirming or flagging abnormal patterns consistent with compressor overheating.
+
+#Task4: Generate a preventive maintenance work order for Chiller 6 at MAIN site based on the prioritized sensor and detected anomalies.
+#Agent4: WorkOrder Agent
+#Dependency4: #S1, #S3
+#ExpectedOutput4: A created work order for inspecting Chiller 6 for compressor overheating, referencing the prioritized sensor and anomaly findings.

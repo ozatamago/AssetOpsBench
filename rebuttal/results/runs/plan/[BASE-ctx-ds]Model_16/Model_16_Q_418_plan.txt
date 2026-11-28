@@ -1,0 +1,21 @@
+Question: Just notice two anomalies 'KPI Cooling Load above upper bound' and 'KPI Delta Setpoint above upper bound' happened for equipment CWC04009, can you recommend top three work orders to address this problem?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for equipment CWC04009, including cooling load, delta setpoint, and related temperature/power sensors, for the period surrounding the two detected anomalies.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing historical time-series data and asset metadata for CWC04009 covering the anomaly window.
+
+#Task2: Analyze the retrieved CWC04009 data to confirm the anomalies ('KPI Cooling Load above upper bound' and 'KPI Delta Setpoint above upper bound'), identify their temporal behavior, and determine which sensors are most relevant to the underlying failure modes.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Anomaly analysis report with timestamps, severity, and a ranked list of relevant sensors correlated with the anomalies.
+
+#Task3: Map the identified anomalies and relevant sensors to potential failure modes for CWC04009 and determine the most probable root causes.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: List of candidate failure modes with supporting sensor evidence and recommended monitoring priorities.
+
+#Task4: Generate the top three recommended work orders for CWC04009 based on the confirmed anomalies and probable failure modes, including prioritization and suggested corrective/preventive actions.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Three prioritized work order recommendations with descriptions, priority levels, and recommended actions for CWC04009.

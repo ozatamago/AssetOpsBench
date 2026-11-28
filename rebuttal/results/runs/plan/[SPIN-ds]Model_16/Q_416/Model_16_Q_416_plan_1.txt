@@ -1,0 +1,21 @@
+Question: When an anomaly happens for equipment CWC04009, can you recommend top three work orders to address this problem?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for equipment CWC04009, including the anomaly timeframe and relevant sensor readings
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing CWC04009 sensor data and metadata for the anomaly period
+
+#Task2: Identify the failure modes of CWC04009 and the relevant sensors that can detect the anomaly
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: List of failure modes and mapped relevant sensors for CWC04009
+
+#Task3: Analyze the retrieved sensor data for anomalies and determine the likely failure cause
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: Anomaly analysis report with identified failure cause and affected sensors
+
+#Task4: Recommend and generate the top three work orders to address the detected anomaly for CWC04009
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Top three prioritized work orders with recommended corrective actions for CWC04009

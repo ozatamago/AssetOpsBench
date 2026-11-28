@@ -1,0 +1,21 @@
+Question: We are building an early detection and remediation system for potential failures, such as condenser water side fouling, for Chiller 9 with equipment ID CWC04009 at main site site with two month’s period from 2020-05-01T12:30:00 to 2022-06-30T19:30:00.  We like to review the chiller’s performance of the period with any anomalies or operation violations as alerts, and provide the guideline on work order generation?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for Chiller 9 (equipment ID CWC04009) at the main site for the period 2020-05-01T12:30:00 to 2022-06-30T19:30:00, including sensors relevant to condenser water side fouling (e.g., condenser water temperatures, approach temperature, and chiller efficiency).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing the historical time-series data and metadata for the specified sensors of CWC04009 over the requested period.
+
+#Task2: Identify the failure modes and relevant sensors associated with condenser water side fouling for Chiller 9, and confirm which sensors should be prioritized for monitoring this failure.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: A list of failure modes related to condenser water side fouling, the mapped relevant sensors, and the prioritized sensor(s) for monitoring.
+
+#Task3: Analyze the retrieved time-series data for anomalies and operation violations related to condenser water side fouling, and generate alerts for the review period.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: An anomaly and operation-violation report with detected alerts, timestamps, affected sensors, and severity for the review period.
+
+#Task4: Generate work order recommendations and a guideline for work order creation based on the detected anomalies and alerts for Chiller 9.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A set of recommended work orders (with priority, bundling, and preventive/corrective actions) and a guideline document for work order generation for Chiller 9.

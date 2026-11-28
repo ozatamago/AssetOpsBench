@@ -1,0 +1,21 @@
+Question: list all the chillers at site MAIN
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and identify all chillers
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of all assets at site MAIN, filtered to show only the chillers (e.g., asset IDs/names of chillers at site MAIN)
+
+#Task2: Verify the failure modes and relevant sensors for the identified chillers
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes and associated monitoring sensors for each chiller identified at site MAIN
+
+#Task3: Download historical sensor data for the identified chillers
+#Agent3: IoT Data Download
+#Dependency3: #S1
+#ExpectedOutput3: Historical sensor data files (JSON) for the chillers at site MAIN
+
+#Task4: Analyze the downloaded sensor data for anomalies and forecast future behavior of the chillers
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S3
+#ExpectedOutput4: Anomaly detection results and forecasted time-series values for the chillers at site MAIN

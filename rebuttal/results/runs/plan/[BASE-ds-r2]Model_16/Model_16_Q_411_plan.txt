@@ -1,0 +1,21 @@
+Question: Which corrective work orders for equipment CWC04009 in year 2017 can be bundled in the next maintenance window? A bundle means that several work orders are executed in a short period, say in two weeks.
+Plan:
+#Task1: Retrieve all corrective work orders for equipment CWC04009 that were created or completed in year 2017, including their dates, descriptions, and status.
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A list of corrective work orders for CWC04009 in 2017 with work order IDs, dates, descriptions, and status.
+
+#Task2: Group the retrieved 2017 corrective work orders into candidate bundles where work orders fall within a two-week window of each other.
+#Agent2: WorkOrder Agent
+#Dependency2: #S1
+#ExpectedOutput2: A set of candidate bundles, each containing work order IDs that fall within a two-week period, with bundle dates and rationale.
+
+#Task3: For each candidate bundle, assess whether the underlying equipment issues are related (e.g., shared failure modes or sensors) to confirm they can be executed together in the next maintenance window.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A validated list of bundles with related work orders, including failure mode/sensor justification for each bundle.
+
+#Task4: Recommend the final bundling plan for the next maintenance window, prioritizing bundles and specifying which work orders to execute together.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized bundling plan listing the work orders to be executed together in the next maintenance window, with scheduling recommendations.

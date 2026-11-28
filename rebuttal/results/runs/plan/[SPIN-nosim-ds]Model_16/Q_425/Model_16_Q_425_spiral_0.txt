@@ -1,0 +1,24 @@
+stop_index: 4
+
+truncated_plan: #Task1: Retrieve historical sensor data for the relevant KPIs (e.g., "CHILLED WATER LEAVING TEMP", "CHILLED WATER RETURN TEMP", power input) for the target asset (e.g., CU02004 at SiteX) over the analysis time window.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing timestamped values for all requested KPIs for the target asset.
+
+#Task2: Analyze the retrieved time-series data across all KPIs to detect anomalies and identify correlated or co-occurring abnormal patterns.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly report listing detected anomalies per KPI, their timestamps, and any cross-KPI correlations.
+
+#Task3: Map the detected anomalies to potential failure modes and identify the relevant sensors to determine the most likely root cause.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A ranked list of candidate failure modes with supporting sensor evidence and the recommended root cause.
+
+#Task4: Generate a prioritized work order with recommended corrective actions based on the diagnosed root cause.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order containing the diagnosed root cause, priority level, and recommended maintenance actions.
+
+status: Accomplished
+can_answer_now:True

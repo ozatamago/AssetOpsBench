@@ -1,0 +1,21 @@
+Question: Can you forecast Chiller 6's performance for next week based on the data from 2020-04-27 at the MAIN site?
+Plan:
+#Task1: Retrieve the list of assets at the MAIN site and confirm Chiller 6 is present, then download the historical sensor data for Chiller 6 for the period starting 2020-04-27 (including relevant performance sensors such as power input, chilled water leaving/return temperature, and evaporator leaving water temperature).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file (or set of merged JSON files) containing Chiller 6 sensor data and metadata from 2020-04-27 onward at the MAIN site.
+
+#Task2: Identify the failure modes and relevant performance sensors for Chiller 6, and determine which sensors best represent Chiller 6's performance for forecasting.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: A list of Chiller 6 failure modes and the corresponding relevant performance sensors to be used for the forecast.
+
+#Task3: Analyze the downloaded Chiller 6 time-series data for anomalies and forecast the next week of performance using the sensors identified in #S2.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: An anomaly summary and a one-week-ahead forecast of Chiller 6 performance metrics.
+
+#Task4: Generate a preventive maintenance work order for Chiller 6 based on the forecast and any detected anomalies.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized preventive maintenance work order for Chiller 6 with recommended actions.

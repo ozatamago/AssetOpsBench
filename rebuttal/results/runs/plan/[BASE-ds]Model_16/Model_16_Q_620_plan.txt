@@ -1,0 +1,21 @@
+Question: I want to build an anomaly model for identifying a chiller trip failure for MAIN chiller 6. Provide me a list of sensors that I should use, along with the temporal behavior,
+Plan:
+#Task1: Identify the failure modes of MAIN Chiller 6 and determine which failure modes correspond to a chiller trip, along with the relevant sensors and their temporal behavior for detecting the trip.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for MAIN Chiller 6 related to chiller trip, the relevant sensors to monitor, and the expected temporal behavior of each sensor during a trip.
+
+#Task2: Download historical sensor data for MAIN Chiller 6 at the relevant site for the identified sensors over a suitable time window.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Historical sensor data (JSON) for the identified sensors of MAIN Chiller 6, including timestamps and values.
+
+#Task3: Analyze the downloaded time-series data to detect anomalies and characterize the temporal behavior of the sensors leading up to chiller trip events.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly analysis results and a characterization of the temporal behavior of each sensor preceding a chiller trip.
+
+#Task4: Generate a preventive/corrective work order for MAIN Chiller 6 based on the identified trip failure and anomaly findings.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order with recommended actions, priority, and scheduling for addressing the chiller trip failure on MAIN Chiller 6.

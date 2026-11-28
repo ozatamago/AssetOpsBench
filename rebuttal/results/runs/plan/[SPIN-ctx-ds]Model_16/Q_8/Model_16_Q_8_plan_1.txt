@@ -1,0 +1,16 @@
+Question: Download sensor data for Chiller 6's Tonnage from the last week of 2020 at the MAIN site
+Plan:
+#Task1: Determine the exact date range for the last week of 2020 (start and end timestamps) and confirm that Chiller 6 exists at the MAIN site with a "Tonnage" sensor.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A confirmed date range (e.g., 2020-12-24T00:00:00 to 2020-12-31T23:59:59) and confirmation of Chiller 6 asset and Tonnage sensor availability at MAIN site.
+
+#Task2: Download the historical Tonnage sensor data for Chiller 6 at the MAIN site for the determined date range and save it as a JSON file.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing the Tonnage sensor data for Chiller 6 at MAIN site for the last week of 2020.
+
+#Task3: Read the downloaded JSON file and return the Tonnage sensor data values for Chiller 6 at the MAIN site for the last week of 2020 as the final answer.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: The actual Tonnage sensor data values (timestamps and readings) for Chiller 6 at MAIN site for the last week of 2020, presented as the answer to the user's request.

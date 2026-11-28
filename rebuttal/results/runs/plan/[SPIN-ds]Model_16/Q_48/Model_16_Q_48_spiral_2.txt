@@ -1,0 +1,14 @@
+stop_index: 2
+
+truncated_plan: #Task1: Download the historical sensor data for "RETURN TEMP" from CQPA AHU 2B at site MAIN for 2020-09-19T19:00:00 and save it to a JSON file
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the return temperature value for CQPA AHU 2B at site MAIN on Sept 19, 2020 at 7pm
+
+#Task2: Read the saved JSON file, extract the return temperature value and timestamp for CQPA AHU 2B, and report the value together with the name of the saved file as the final answer
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Final answer stating the return temperature value for CQPA AHU 2B at site MAIN on Sept 19, 2020 at 7pm and the name of the file where the data is saved
+
+status: Accomplished
+can_answer_now:True

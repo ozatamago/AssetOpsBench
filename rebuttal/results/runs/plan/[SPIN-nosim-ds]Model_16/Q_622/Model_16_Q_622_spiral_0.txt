@@ -1,0 +1,19 @@
+stop_index: 3
+
+truncated_plan: #Task1: Analyze the anomaly model output file at '/tmp/tsad_conformal.csv' to identify any anomalies present in the data
+#Agent1: Time Series Analytics and Forecasting
+#Dependency1: None
+#ExpectedOutput1: A summary listing detected anomalies (timestamps, affected asset/sensor, anomaly scores) from the file
+
+#Task2: Review the detected anomalies and determine the relevant asset, failure mode, and sensor context for each anomaly
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: Mapping of each anomaly to potential failure modes and relevant sensors, with severity assessment
+
+#Task3: Based on the anomaly review and failure mode mapping, decide whether a work order is warranted and generate the appropriate work order if needed
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A recommendation on whether to create a work order, and if warranted, a generated work order with priority, asset, and recommended actions
+
+status: Accomplished
+can_answer_now:True

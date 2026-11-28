@@ -1,0 +1,21 @@
+Question: When an anomaly happens for equipment CWC04009, can you recommend a list of candidate work orders and give me a summary of work order as percentage?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for equipment CWC04009, including the time window surrounding the detected anomaly, and merge the resulting JSON files into a single dataset.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing CWC04009 asset details, sensor metadata, and historical sensor readings covering the anomaly period.
+
+#Task2: Analyze the merged CWC04009 time-series data to detect and characterize anomalies, and identify the relevant sensors and potential failure modes associated with the anomaly.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly report listing detected anomalies, affected sensors, timestamps, and severity for CWC04009.
+
+#Task3: Map the identified anomaly and affected sensors to candidate failure modes and relevant monitoring sensors for CWC04009.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of candidate failure modes with associated relevant sensors and rationale for CWC04009.
+
+#Task4: Generate a prioritized list of candidate work orders based on the anomaly report and failure mode mapping, and provide a summary of work orders as percentages by category/priority.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2 #S3
+#ExpectedOutput4: A prioritized list of candidate work orders for CWC04009 plus a percentage summary of work orders grouped by category and priority.

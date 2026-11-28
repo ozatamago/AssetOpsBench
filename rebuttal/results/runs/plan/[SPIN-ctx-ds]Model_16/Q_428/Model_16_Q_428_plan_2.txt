@@ -1,0 +1,21 @@
+Question: Could you generate rules that help distinguish meaningful alerts from spurious ones?
+Plan:
+#Task1: Retrieve historical sensor data and metadata for the target asset(s) and relevant sensors (e.g., download sensor data and asset history for the asset at the specified site over the relevant time window)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON files containing historical sensor readings and asset metadata for the target asset(s) and sensors
+
+#Task2: Identify failure modes and the relevant sensors that map to them for the target asset, so alert rules can be tied to meaningful failure signatures
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: None
+#ExpectedOutput2: List of failure modes and their associated relevant sensors for the target asset
+
+#Task3: Analyze the retrieved time-series data to detect anomalies and characterize normal vs. abnormal behavior for the relevant sensors
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: Anomaly detection results and characterization of normal/abnormal sensor behavior patterns
+
+#Task4: Generate explicit alert rules (thresholds, conditions, persistence/duration criteria, and prioritization) that distinguish meaningful alerts from spurious ones based on the failure-mode/sensor mapping and anomaly analysis, and create work orders for confirmed meaningful alerts
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A concrete set of alert rules (with thresholds, conditions, persistence criteria, and prioritization) that separate meaningful alerts from spurious ones, plus work order recommendations for meaningful alerts

@@ -1,0 +1,16 @@
+Question: Get the work order of equipment CWC04013 for year 2017.
+Plan:
+#Task1: Retrieve the work order history for equipment CWC04013 for the year 2017
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A list of work orders associated with equipment CWC04013 for the year 2017, including work order IDs, dates, and descriptions
+
+#Task2: Retrieve asset details and sensor metadata for equipment CWC04013 to enrich the work order context
+#Agent2: IoT Data Download
+#Dependency2: None
+#ExpectedOutput2: Asset details and sensor metadata for CWC04013 (site, asset type, available sensors)
+
+#Task3: Combine the work order list with the asset and sensor metadata into a consolidated summary for CWC04013
+#Agent3: WorkOrder Agent
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A consolidated report of CWC04013's 2017 work orders enriched with asset and sensor context

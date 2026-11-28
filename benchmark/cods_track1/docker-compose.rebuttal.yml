@@ -1,0 +1,114 @@
+# Rebuttal runs (ARR Oct 2026 #4361). Standalone: do NOT combine with docker-compose.yml.
+# Differences from docker-compose.yml:
+#   * results go to rebuttal/results/runs, not ./track1_result (paper results stay untouched)
+#   * postgres uses a separate DB folder: the paper dump restored, store cut to the 39
+#     store-building scenarios, summaries re-embedded with granite-embedding-30m-english
+#   * LLM calls go to TokenRouter; embeddings come from the local model
+#
+# Example (BASE on DeepSeek, three scenarios):
+#   RUNNER=baseline RUN_TAG=BASE-ds UTTERANCE_IDS=1,106,501 \
+#     docker compose -p rebuttal -f docker-compose.rebuttal.yml run --rm assetopsbench
+name: rebuttal
+
+x-rb: &rb ../../rebuttal
+
+services:
+  assetopsbench:
+    platform: linux/amd64
+    image: quay.io/assetopsbench/assetopsbench-extra
+    depends_on:
+      postgres:
+        condition: service_healthy
+      couchdb_init:
+        condition: service_completed_successfully
+    volumes:
+      - ../../rebuttal/results/runs:/home/track1_result
+      - ../../rebuttal/hf_cache:/root/.cache/huggingface
+      - ./entrypoint_rebuttal.sh:/home/entrypoint.sh:ro
+      - ./run_track_1_spin.py:/home/run_track_1_spin.py:ro
+      - ./run_track_1_baseline.py:/home/run_track_1_baseline.py:ro
+      - ./overrides:/home/overrides:ro
+      - ./overrides/local_embedder.py:/home/local_embedder.py:ro
+      - ../../src/agent_hive/workflows/track1_planning_spin.py:/home/src_wf/track1_planning_spin.py:ro
+      - ../../src/agent_hive/workflows/track1_planning_baseline.py:/home/src_wf/track1_planning_baseline.py:ro
+      - ../../src/agent_hive/workflows/simulator_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/simulator_agent.py:ro
+      - ../../src/agent_hive/workflows/critic_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/critic_agent.py:ro
+      - ../../src/agent_hive/workflows/critic_agent_without_simulator.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/critic_agent_without_simulator.py:ro
+      - ./overrides/fmsr_model_inference.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/fmsr_agent/utils/model_inference.py:ro
+      - ../../src/assetopsbench/sample_data:/sample_data:ro
+      - ../../scenarios:/home/scenarios:ro
+      - ../../summarize.py:/home/summarize.py:ro
+      - ../../auto_scoring.py:/home/auto_scoring.py:ro
+    env_file:
+      - .env.local
+    environment:
+      DATABASE_URL: postgresql://aob:aobpass@postgres:5432/aobdb
+      DB_URL: postgresql://aob:aobpass@postgres:5432/aobdb
+      RUNNER: ${RUNNER:-}
+      RUN_TAG: ${RUN_TAG:-}
+      UTTERANCE_IDS: ${UTTERANCE_IDS:-}
+      LLM_BACKEND: ${LLM_BACKEND:-tokenrouter}
+      TOKENROUTER_MODEL: ${TOKENROUTER_MODEL:-deepseek/deepseek-v4.1-flash-1017-free}
+      EMBED_BACKEND: ${EMBED_BACKEND:-local}
+      LOGGER_FIX: ${LOGGER_FIX:-1}
+      USE_DEP_CONTEXT: ${USE_DEP_CONTEXT:-0}
+      BASE_MIN_PLAN: ${BASE_MIN_PLAN:-0}
+      KEEP_ID_ORDER: ${KEEP_ID_ORDER:-1}
+      USE_TOOL_CACHE: ${USE_TOOL_CACHE:-0}
+      SPIN_NO_MIN_RULE: ${SPIN_NO_MIN_RULE:-0}
+      SPIN_NO_TRUNC: ${SPIN_NO_TRUNC:-0}
+      SPIN_NO_SIM: ${SPIN_NO_SIM:-0}
+      TOKENROUTER_SCENARIO_CAP: ${TOKENROUTER_SCENARIO_CAP:-1000000}
+      TOKENROUTER_STOP_FILE: /home/track1_result/STOP_BUDGET
+    command: ["bash", "/home/entrypoint.sh"]
+
+  couchdb:
+    build:
+      context: .
+      dockerfile: Dockerfile.couchdb
+    image: cods-track1-couchdb:3.5
+    env_file:
+      - .env.local
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: password
+    volumes:
+      - couchdb-data:/opt/couchdb/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5984/_up >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  couchdb_init:
+    image: cods-track1-couchdb:3.5
+    depends_on:
+      couchdb:
+        condition: service_healthy
+    env_file:
+      - .env.local
+    volumes:
+      - ./couchdb_setup.sh:/opt/couchdb/etc/couchdb_setup.sh:ro
+      - ../../src/assetopsbench/sample_data:/sample_data:ro
+    restart: "no"
+    entrypoint: ["bash", "-lc"]
+    command: >
+      export JSON_PATH="/sample_data/main.json" &&
+      /opt/couchdb/etc/couchdb_setup.sh
+
+  postgres:
+    image: a2-pg17
+    environment:
+      POSTGRES_USER: aob
+      POSTGRES_PASSWORD: aobpass
+      POSTGRES_DB: aobdb
+    volumes:
+      - ../../rebuttal/pgdata_rebuttal:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aob -d aobdb -h localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  couchdb-data: {}

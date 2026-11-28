@@ -1,0 +1,16 @@
+Question: Can you forecast energy usage for Chiller 9 for next week using data from the week of 2020-04-27 at the MAIN site?
+Plan:
+#Task1: Download historical sensor data for Chiller 9 at the MAIN site for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00), including energy usage and related power/consumption metrics.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing Chiller 9 energy usage and related sensor data for the week of 2020-04-27 at the MAIN site.
+
+#Task2: Analyze the downloaded time-series data to validate data quality and forecast Chiller 9 energy usage for the next week (2020-05-04 to 2020-05-11).
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A forecast of Chiller 9 energy usage for the next week, including predicted values and any detected anomalies or data quality notes.
+
+#Task3: Based on the forecast and any anomalies, generate a preventive maintenance work order for Chiller 9 at the MAIN site if elevated energy usage or abnormal patterns are identified.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A work order (or recommendation) for Chiller 9 covering preventive actions tied to the forecasted energy usage, with priority and suggested actions.

@@ -1,0 +1,21 @@
+Question: Download sensor data for Chiller 6's Tonnage from the last week of 2020 at the MAIN site
+Plan:
+#Task1: Identify the asset ID for Chiller 6 at the MAIN site and determine the exact start and end timestamps for the last week of 2020 (e.g., 2020-12-24T00:00:00 to 2020-12-31T23:59:59).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Asset ID for Chiller 6 at MAIN site and the start/end timestamps for the last week of 2020.
+
+#Task2: Download the Tonnage sensor data for the identified Chiller 6 asset at MAIN site for the specified last-week-of-2020 time range.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON file containing Tonnage sensor data for Chiller 6 at MAIN site for the last week of 2020.
+
+#Task3: Analyze the downloaded Tonnage time-series data for anomalies and summarize the results.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly analysis summary of Chiller 6 Tonnage data for the last week of 2020.
+
+#Task4: Create a work order for Chiller 6 at MAIN site if anomalies are detected in the Tonnage data.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: Work order (or confirmation that none is needed) for Chiller 6 based on the Tonnage anomaly findings.

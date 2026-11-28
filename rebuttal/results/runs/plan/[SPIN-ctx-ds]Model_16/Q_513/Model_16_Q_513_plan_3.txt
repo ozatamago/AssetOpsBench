@@ -1,0 +1,11 @@
+Question: What is the forecast for Chiller 6's Setpoint Temperature for next week based on the week of 2020-04-27 data?
+Plan:
+#Task1: Download historical sensor data for Chiller 6 at SiteX for "Setpoint Temperature" for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00) and save it as a JSON file.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file (e.g., chiller6_setpoint_2020-04-27.json) containing the Setpoint Temperature time series for Chiller 6 for the specified week.
+
+#Task2: Forecast the next week (7 days) of Chiller 6 Setpoint Temperature using the downloaded JSON file from #S1, and explicitly report the forecasted Setpoint Temperature values (e.g., hourly or daily) for the week following 2020-04-27 along with confidence intervals.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: The actual forecasted Setpoint Temperature values for Chiller 6 for the week following 2020-04-27 (e.g., a table or list of timestamps with predicted values) plus confidence intervals, not just a reference to an output file.

@@ -1,0 +1,21 @@
+Question: List all sensors of Chiller 6 at MAIN site that are potentially relevant to Compressor Overheating.
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and identify the asset ID for Chiller 6
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Asset ID and details for Chiller 6 at site MAIN
+
+#Task2: List all sensors of Chiller 6 at MAIN site
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: List of all sensors available for Chiller 6 at MAIN site
+
+#Task3: Identify the sensors relevant to Compressor Overheating failure for Chiller 6
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S1
+#ExpectedOutput3: List of sensors relevant to monitoring Compressor Overheating for Chiller 6
+
+#Task4: Intersect the sensor list from #S2 with the relevant sensors from #S3 to produce the final list of sensors of Chiller 6 at MAIN site relevant to Compressor Overheating
+#Agent4: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Final list of Chiller 6 sensors at MAIN site that are potentially relevant to Compressor Overheating

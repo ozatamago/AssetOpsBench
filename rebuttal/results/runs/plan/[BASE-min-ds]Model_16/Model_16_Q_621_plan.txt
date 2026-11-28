@@ -1,0 +1,16 @@
+Question: Can you check if there are any anomalies for chiller tonnage, and do you think I should create a work order after reviewing the anomalies?
+Plan:
+#Task1: Download historical sensor data for chiller tonnage for the target chiller (e.g., CHL-X0) over the relevant time window
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing the historical chiller tonnage time-series data for the specified chiller and time range
+
+#Task2: Analyze the downloaded tonnage time-series data to detect anomalies
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Anomaly detection report identifying any anomalies (with timestamps and severity) in the chiller tonnage data
+
+#Task3: Review the anomaly findings and determine whether a work order is warranted, generating one if needed
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: Recommendation on whether to create a work order, and if warranted, a generated work order with priority and recommended action

@@ -1,0 +1,21 @@
+Question: What's the forecast for Chiller 6's Tonnage for next week based on the data from the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Download historical sensor data for Chiller 6's Tonnage at site MAIN for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the Tonnage time-series data for Chiller 6 at MAIN for the specified week
+
+#Task2: Forecast the next week (7 days) of Chiller 6's Tonnage using the downloaded data file
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A forecast of Chiller 6's Tonnage for the next week, including predicted values and any confidence intervals
+
+#Task3: Analyze the forecast for anomalies or abnormal trends in the predicted Tonnage values
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly/trend analysis report on the forecasted Tonnage values, flagging any concerning patterns
+
+#Task4: Generate a preventive maintenance work order for Chiller 6 if the forecast or anomaly analysis indicates abnormal Tonnage behavior
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A work order (or recommendation) for Chiller 6 with prioritized maintenance actions based on the forecast findings

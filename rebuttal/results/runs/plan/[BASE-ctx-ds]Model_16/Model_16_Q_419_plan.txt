@@ -1,0 +1,21 @@
+Question: Using your knowledge of the industrial asset, can you suggest me a work order for alert RUL0014 with the context of 'Chiller - Cooling Substance Delta T Low' for closed-loop water-cool chiller its load is higher than the upper bound?
+Plan:
+#Task1: Retrieve the details of alert RUL0014 and the associated closed-loop water-cool chiller asset, including the current load value and its upper bound, to confirm the load exceeds the upper bound and identify the asset and site.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Asset identifier, site, current load value, upper bound, and confirmation that load is higher than the upper bound for alert RUL0014.
+
+#Task2: Determine the failure modes and relevant sensors associated with a low "Chiller - Cooling Substance Delta T" condition for the identified chiller, and identify which sensors should be prioritized for monitoring.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: List of candidate failure modes for low cooling substance delta T, the relevant/prioritized sensors, and the expected temporal behavior to support diagnosis.
+
+#Task3: Download and analyze the historical sensor data for the identified chiller (e.g., chilled water leaving/return temperature, load, power input) to detect anomalies and confirm the low delta T condition.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: Anomaly detection results and time-series evidence confirming the low cooling substance delta T condition and any correlated abnormal sensor behavior.
+
+#Task4: Generate a prioritized work order for alert RUL0014 recommending corrective/preventive actions based on the confirmed failure modes, sensor evidence, and high-load condition.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A work order with priority, recommended inspection/repair actions, affected asset, and justification referencing alert RUL0014 and the low cooling substance delta T condition.

@@ -1,0 +1,16 @@
+Question: Retrieve sensor data for Chiller 6 from June 2020.
+Plan:
+#Task1: Retrieve the list of assets at the site containing Chiller 6 to confirm the asset identifier and site name.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: Asset list including the identifier and site for Chiller 6.
+
+#Task2: Download historical sensor data for Chiller 6 for June 2020 (2016-06-01T00:00:00 to 2016-06-30T23:59:59) including all available sensor properties.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON file(s) containing Chiller 6 sensor data for June 2020.
+
+#Task3: Merge the downloaded JSON files into a single consolidated JSON file for Chiller 6 June 2020 data.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A single merged JSON file containing all Chiller 6 sensor data for June 2020.

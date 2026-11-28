@@ -3,7 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import time  
+import time
+
+# Rebuttal runs: RUN_TAG names the output folders ("[<RUN_TAG>]Model_<id>") so new runs do not
+# overwrite the paper's "[SPIN]Model_16" results. LOGGER_FIX=1 counts summarization tokens only when
+# summarization ran (the default 0 keeps the original double count of planning tokens).
+RUN_TAG = os.getenv("RUN_TAG", "SPIN")
+LOGGER_FIX = os.getenv("LOGGER_FIX", "0") == "1"
 
 from dotenv import load_dotenv
 
@@ -606,7 +612,12 @@ def load_scenarios(utterance_ids):
 
     filtered_df = df[df["id"].isin(utterance_ids)]
 
-    return filtered_df.to_dict(orient="records")
+    records = filtered_df.to_dict(orient="records")
+    if os.getenv("KEEP_ID_ORDER", "0") == "1":
+        # Rebuttal runs: run scenarios in the order given (default: dataset order).
+        pos = {int(u): i for i, u in enumerate(utterance_ids)}
+        records.sort(key=lambda r: pos.get(int(r["id"]), len(pos)))
+    return records
 
 
 def run_planning_workflow(
@@ -663,7 +674,7 @@ def run_planning_workflow(
         llm=llm_model,
     )
 
-    plan_subdir = os.path.join(PLAN_DIR, f"[SPIN]Model_{llm_model}")
+    plan_subdir = os.path.join(PLAN_DIR, f"[{RUN_TAG}]Model_{llm_model}")
     question_subdir = os.path.join(plan_subdir, f"Q_{qid}")
     os.makedirs(question_subdir, exist_ok=True)
 
@@ -685,9 +696,9 @@ def run_planning_workflow(
 def run(utterances, generate_steps_only=False, llm_model=16, save_data=False):
     os.makedirs(TRAJECTORY_DIR, exist_ok=True)
     os.makedirs(EXP_DIR, exist_ok=True)
-    exp_subdir = os.path.join(EXP_DIR, f"[SPIN]Model_{llm_model}")
+    exp_subdir = os.path.join(EXP_DIR, f"[{RUN_TAG}]Model_{llm_model}")
     os.makedirs(exp_subdir, exist_ok=True)  
-    trajectory_subdir = os.path.join(TRAJECTORY_DIR, f"[SPIN]Model_{llm_model}")
+    trajectory_subdir = os.path.join(TRAJECTORY_DIR, f"[{RUN_TAG}]Model_{llm_model}")
     os.makedirs(trajectory_subdir, exist_ok=True)  
 
 
@@ -696,6 +707,10 @@ def run(utterances, generate_steps_only=False, llm_model=16, save_data=False):
     generated_tokens_count=0
 
     for utterance in utterances:
+        if os.path.exists(os.getenv("TOKENROUTER_STOP_FILE", "/home/track1_result/STOP_BUDGET")):
+            print("[rebuttal] budget stop file found; not starting more scenarios")
+            break
+        os.environ["CURRENT_QID"] = str(utterance["id"])  # tags LLM call-log lines (rebuttal runs)
         print(f"\n\n\n\n\nSenario ID: {utterance['id']}")
         start_time = time.perf_counter()
         input_tokens_count=0
@@ -738,9 +753,14 @@ def run(utterances, generate_steps_only=False, llm_model=16, save_data=False):
             summary, input_tokens, generated_tokens = process_trajectory(utterance["id"])
             print(f"summary: {summary}")
             save_summarized_task(summary, json_id=utterance["id"])
+            if LOGGER_FIX:
+                input_tokens_count+=input_tokens
+                generated_tokens_count+=generated_tokens
 
-        input_tokens_count+=input_tokens
-        generated_tokens_count+=generated_tokens
+        if not LOGGER_FIX:
+            # Original behavior: with save_data=False this adds the planning tokens a second time.
+            input_tokens_count+=input_tokens
+            generated_tokens_count+=generated_tokens
 
         print(f"[Summary] in_tok: {input_tokens}, out_tok: {generated_tokens}")
 

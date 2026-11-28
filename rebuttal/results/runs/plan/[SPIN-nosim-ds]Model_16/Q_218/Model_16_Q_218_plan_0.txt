@@ -1,0 +1,16 @@
+Question: Use data in 'chiller9_annotated_small_test.csv' to forecast 'Chiller 9 Condenser Water Flow' with 'Timestamp' as a timestamp.
+Plan:
+#Task1: Load and inspect 'chiller9_annotated_small_test.csv', verify the 'Timestamp' column is parsed as a timestamp, and confirm the presence and quality of the 'Chiller 9 Condenser Water Flow' series (handle missing values if any).
+#Agent1: Time Series Analytics and Forecasting
+#Dependency1: None
+#ExpectedOutput1: A validated time series dataset with 'Timestamp' as the index and 'Chiller 9 Condenser Water Flow' as the target series, including a brief data quality summary (row count, time range, missing values).
+
+#Task2: Forecast the future values of 'Chiller 9 Condenser Water Flow' using the prepared time series, selecting an appropriate model and specifying the forecast horizon and context length.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Forecasted values for 'Chiller 9 Condenser Water Flow' with associated timestamps, along with the chosen model and forecast horizon.
+
+#Task3: Review the forecast results for anomalies or unusual patterns and, if any concerning behavior is detected in 'Chiller 9 Condenser Water Flow', generate a preventive maintenance work order for Chiller 9.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A work order (or a recommendation stating no action needed) for Chiller 9 based on the forecasted condenser water flow behavior.

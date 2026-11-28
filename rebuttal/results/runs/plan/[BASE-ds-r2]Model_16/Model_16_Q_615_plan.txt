@@ -1,0 +1,16 @@
+Question: Generate a machine learning recipe for detecting overheating failure for Chiller 6 at MAIN site. Result should include feature sensors and target sensor.
+Plan:
+#Task1: Retrieve the list of failure modes for Chiller 6 at MAIN site and identify the sensors relevant to the overheating failure mode, including feature sensors and target sensor.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 6, the sensors relevant to the overheating failure (feature sensors and target sensor), and the temporal behavior of the relevant signals.
+
+#Task2: Download historical sensor data for Chiller 6 at MAIN site for the identified feature and target sensors over a suitable time window.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Historical sensor data (JSON) for the identified feature and target sensors of Chiller 6 at MAIN site.
+
+#Task3: Generate a machine learning recipe for detecting the overheating failure of Chiller 6 using the identified feature sensors and target sensor.
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A machine learning recipe for overheating detection that specifies the feature sensors, target sensor, and modeling approach.

@@ -1,0 +1,24 @@
+stop_index: 4
+
+truncated_plan: #Task1: Retrieve the list of failure modes for Chiller 6 at MAIN site and identify the sensors relevant to detecting compressor overheating failure, including the target sensor.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 6, the relevant feature sensors for monitoring compressor overheating, and the target sensor to be used.
+
+#Task2: Download historical sensor data for Chiller 6 at MAIN site for the identified feature sensors and target sensor over a suitable time range.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON files containing historical sensor data for the feature sensors and target sensor of Chiller 6.
+
+#Task3: Merge the downloaded JSON files into a single JSON file and prepare the dataset for machine learning.
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A single merged JSON file containing all relevant sensor data for Chiller 6.
+
+#Task4: Generate a machine learning recipe for detecting compressor overheating failure for Chiller 6 using the prepared dataset, specifying feature sensors and target sensor.
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S3
+#ExpectedOutput4: A machine learning recipe including feature sensors, target sensor, model selection, and anomaly detection approach for overheating failure detection.
+
+status: Accomplished
+can_answer_now:True

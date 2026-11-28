@@ -1,0 +1,16 @@
+Question: Retrieve metadata for Chiller 6 located at the MAIN site.
+Plan:
+#Task1: Retrieve the list of assets at site MAIN to confirm Chiller 6 is present and obtain its asset identifier
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at site MAIN including the asset identifier for Chiller 6
+
+#Task2: Download the metadata for Chiller 6 at site MAIN using its asset identifier
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing the metadata for Chiller 6 at site MAIN
+
+#Task3: Read and extract the relevant properties from the downloaded Chiller 6 metadata JSON file
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: A structured summary of the Chiller 6 metadata properties (e.g., asset name, site, equipment type, sensor list)

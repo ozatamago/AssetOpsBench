@@ -1,0 +1,21 @@
+Question: Just notice an anomaly 'KPI Cooling Load above upper bound' happens for equipment CWC04009, can you recommend top three work orders to address this problem?
+Plan:
+#Task1: Retrieve the failure modes and relevant sensors associated with the 'KPI Cooling Load above upper bound' anomaly for equipment CWC04009
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of potential failure modes and the relevant sensors that can be used to monitor the cooling load anomaly for CWC04009
+
+#Task2: Download historical sensor data for CWC04009 related to the identified sensors and cooling load
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing historical sensor data for CWC04009 for the relevant sensors and time period
+
+#Task3: Analyze the downloaded time-series data to detect anomalies and forecast future cooling load behavior for CWC04009
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly detection results and a forecast of cooling load for CWC04009, highlighting abnormal patterns
+
+#Task4: Recommend and generate the top three prioritized work orders to address the cooling load anomaly for CWC04009
+#Agent4: WorkOrder Agent
+#Dependency4: #S1, #S3
+#ExpectedOutput4: A list of the top three recommended work orders with descriptions, priority, and suggested corrective/preventive actions for CWC04009

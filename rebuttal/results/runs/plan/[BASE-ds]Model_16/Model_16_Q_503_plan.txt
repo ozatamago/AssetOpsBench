@@ -1,0 +1,21 @@
+Question: Have there been any anomalies in Chiller 6's Tonnage in the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Retrieve historical sensor data for Chiller 6's Tonnage at site MAIN for the week of 2020-04-27 (2020-04-27T00:00:00 to 2020-05-04T00:00:00)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the Tonnage time-series data for Chiller 6 at MAIN for the specified week
+
+#Task2: Analyze the retrieved Tonnage time-series data for anomalies during the week of 2020-04-27
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report identifying any anomalous Tonnage readings with timestamps and severity
+
+#Task3: Map any detected Tonnage anomalies to potential failure modes and relevant sensors for Chiller 6
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of candidate failure modes and prioritized sensors associated with the detected Tonnage anomalies
+
+#Task4: Generate a work order for Chiller 6 at MAIN based on the confirmed anomalies and mapped failure modes
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A work order with recommended inspection/corrective actions, priority, and schedule for Chiller 6

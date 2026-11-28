@@ -1,0 +1,11 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use parameter 'Timestamp' as a timestamp.
+Plan:
+#Task1: Load 'chiller9_annotated_small_test.csv', using 'Timestamp' as the timestamp parameter, and prepare the 'Chiller 9 Condenser Water Flow' series into a single cleaned JSON file suitable for time series forecasting.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A single cleaned JSON file containing the timestamped 'Chiller 9 Condenser Water Flow' series ready for forecasting.
+
+#Task2: Forecast the next horizon of 'Chiller 9 Condenser Water Flow' from the cleaned JSON file, specifying 'Timestamp' as the timestamp column and 'Chiller 9 Condenser Water Flow' as the target series, and explicitly return the forecasted numeric values with their associated timestamps along with the selected model and its parameters.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A table of forecasted numeric values for 'Chiller 9 Condenser Water Flow' with associated timestamps, plus the selected model name and parameters used.

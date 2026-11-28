@@ -1,0 +1,21 @@
+Question: Assume today is early of July 2020, I would like to review the performance of chiller 9 with equipment ID CWC04009 for June 2020 and track any anomalies or operation violations as alerts. Tell me what corrective work orders have been scheduled, and whether new work order should generate.
+Plan:
+#Task1: Download historical sensor data for chiller 9 (equipment ID CWC04009) for the period 2020-06-01T00:00:00 to 2020-06-30T23:59:59, including all relevant sensors for performance and anomaly review
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file(s) containing June 2020 historical sensor data and metadata for CWC04009
+
+#Task2: Analyze the downloaded June 2020 time-series data for CWC04009 to detect anomalies and operation violations, and produce a list of alerts
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: List of detected anomalies and operation violations (alerts) with timestamps and affected sensors for CWC04009 in June 2020
+
+#Task3: Retrieve the corrective work orders already scheduled for CWC04009
+#Agent3: WorkOrder Agent
+#Dependency3: None
+#ExpectedOutput3: List of scheduled corrective work orders for CWC04009 with status and details
+
+#Task4: Based on the detected alerts from #S2 and existing work orders from #S3, determine whether a new work order should be generated and, if so, create it
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: Recommendation on whether a new work order is needed, and the newly generated work order (if applicable) with priority and corrective actions

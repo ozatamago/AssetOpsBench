@@ -1,0 +1,11 @@
+Question: Retrieve sensor data for Chiller 6's % Loaded from June 2020 at MAIN.
+Plan:
+#Task1: Retrieve historical sensor data for Chiller 6's "% Loaded" at site MAIN for June 2020 (2020-06-01T00:00:00 to 2020-06-30T23:59:59)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file containing the "% Loaded" sensor readings for Chiller 6 at MAIN for June 2020
+
+#Task2: Verify the retrieved data covers the full June 2020 period and report the number of records and any gaps
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Summary confirming data completeness for June 2020, including record count and any missing intervals

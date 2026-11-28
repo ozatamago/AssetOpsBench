@@ -1,0 +1,16 @@
+Question: We are building an early detection system for a potential failure condenser Water side fouling for Chiller 9. Monitor Chiller 9 at main site site from 2020-04-20T12:30:00 to 2020-05-12T19:30:00, identify anomalous behaviors and provide a work order recommendation if there is no such corrective work order created already.
+Plan:
+#Task1: Retrieve the list of failure modes for Chiller 9 and identify the relevant sensors for detecting condenser water side fouling
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 9 with the sensors relevant to condenser water side fouling (e.g., condenser water flow, condenser entering/leaving water temperature, approach temperature)
+
+#Task2: Download historical sensor data for Chiller 9 at main site for the identified relevant sensors from 2020-04-20T12:30:00 to 2020-05-12T19:30:00
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON file(s) containing the historical sensor data for the relevant sensors of Chiller 9 over the specified time range
+
+#Task3: Analyze the downloaded time-series data to detect anomalous behaviors indicative of condenser water side fouling
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly detection results highlighting anomalous time periods and the affected sensors, with a summary of findings related to condenser water side fouling

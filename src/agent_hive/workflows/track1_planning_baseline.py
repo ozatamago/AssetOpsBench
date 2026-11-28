@@ -9,8 +9,21 @@ import re
 from agent_hive.workflows.sequential import SequentialWorkflow
 from agent_hive.agents.plan_reviewer_agent import PlanReviewerAgent
 from agent_hive.logger import get_custom_logger
+import os
 
 logger = get_custom_logger(__name__)
+
+# Rebuttal variants (ARR Oct 2026 #4361). Both default to off, so the original
+# BASE behaviour is unchanged unless the environment variable is set to "1".
+#   BASE_MIN_PLAN=1    -> B1: add SPIN's repair-prompt "bare minimum" rule to the one-shot planner prompt
+#   USE_DEP_CONTEXT=1  -> B2/B3: keep the planner's #Dependency so executors receive upstream outputs
+BASE_MIN_PLAN = os.getenv("BASE_MIN_PLAN", "0") == "1"
+USE_DEP_CONTEXT = os.getenv("USE_DEP_CONTEXT", "0") == "1"
+# Copied verbatim from the SPIN repair rules (track1_planning_spin.py, "Repair rules").
+MIN_PLAN_RULE = (
+    "Construct the DAG using the bare minimum number of tasks required to satisfy the user question and constraints. "
+    "Avoid redundant or unnecessary tasks."
+)
 
 # =========================================================
 # TODO: Participants can edit this section ONLY
@@ -163,7 +176,8 @@ class NewPlanningWorkflow(Workflow):
             if selected_agent is None:
                 selected_agent = task.agents[0]
 
-            dependency = "None"
+            if not USE_DEP_CONTEXT:
+                dependency = "None"
             context = []
             if dependency != "None":
                 try:
@@ -210,6 +224,7 @@ class NewPlanningWorkflow(Workflow):
         # ❌ Not allowed: Changing workflow, ReAct agent, Executor, or memory logic
         # =========================================================
 
+        min_rule = f"\n- {MIN_PLAN_RULE}" if BASE_MIN_PLAN else ""
         prompt = f"""
 🚀 You are an AI assistant tasked with creating a step-by-step plan to solve a complex problem using the external agents provided.  
 
@@ -218,7 +233,7 @@ class NewPlanningWorkflow(Workflow):
 - The base ReAct agent and Executor component are fixed. Do not change them.
 - Produce a plan with fewer than 5 steps.
 - Include Task, Agent, Dependency, and ExpectedOutput for each step.
-- Make instructions clear, unambiguous, and actionable.
+- Make instructions clear, unambiguous, and actionable.{min_rule}
 
 Each step must follow this format:
 #Task<N>: <Describe your task here>

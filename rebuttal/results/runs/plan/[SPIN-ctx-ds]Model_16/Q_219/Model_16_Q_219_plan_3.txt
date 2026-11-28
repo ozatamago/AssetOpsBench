@@ -1,0 +1,11 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+Plan:
+#Task1: Retrieve and download the historical sensor data for Chiller 9 from the file 'chiller9_annotated_small_test.csv', including the target 'Chiller 9 Condenser Water Flow' and the input parameters 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the historical time-series data for Chiller 9 with the target and all specified input parameters
+
+#Task2: Forecast 'Chiller 9 Condenser Water Flow' using the downloaded data, treating the specified input parameters as exogenous/regression inputs, and return the actual forecasted values for the target along with the selected model and any detected anomalies
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: The forecasted values of 'Chiller 9 Condenser Water Flow' for the forecast horizon, the selected model, and any detected anomalies

@@ -1,0 +1,16 @@
+Question: Use data in 'chiller9_annotated_small_test.csv' to forecast 'Chiller 9 Condenser Water Flow' with 'Timestamp' as a timestamp.
+Plan:
+#Task1: Load and inspect 'chiller9_annotated_small_test.csv', verify the 'Timestamp' column is parsed as a timestamp, and confirm the 'Chiller 9 Condenser Water Flow' column is present and clean.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A validated dataset with 'Timestamp' parsed as a timestamp and 'Chiller 9 Condenser Water Flow' confirmed as the target series, plus a summary of any missing or anomalous values.
+
+#Task2: Analyze the 'Chiller 9 Condenser Water Flow' time series for anomalies and select an appropriate forecasting model/context length for the data.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly report for the target series and a recommended forecasting model with context length specification.
+
+#Task3: Forecast the next 24 hours of 'Chiller 9 Condenser Water Flow' using the cleaned data and the selected model.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A 24-hour forecast of 'Chiller 9 Condenser Water Flow' with timestamps and predicted values.

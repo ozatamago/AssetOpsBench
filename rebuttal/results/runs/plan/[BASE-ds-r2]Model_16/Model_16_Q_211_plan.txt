@@ -1,0 +1,16 @@
+Question: Find a model for energy forecasting.
+Plan:
+#Task1: Download historical sensor data for the target asset (e.g., CU02004 at SiteX) including power/energy-related tags such as "CHILLED WATER LEAVING TEMP" and "CHILLED WATER RETURN TEMP" over the desired time range, and merge the resulting JSON files into a single JSON file.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A single merged JSON file containing the historical sensor data for the target asset over the specified time range.
+
+#Task2: Analyze the merged time-series data to detect anomalies and characterize the energy consumption behavior of the asset.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly report and a summary of the energy consumption patterns identified in the merged JSON file.
+
+#Task3: Train and evaluate candidate forecasting models on the merged data, then select the best-performing model for energy forecasting.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A selected forecasting model with evaluation metrics and a forecast of future energy consumption for the target asset.

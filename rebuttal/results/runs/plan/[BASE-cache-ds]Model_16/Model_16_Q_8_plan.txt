@@ -1,0 +1,16 @@
+Question: Download sensor data for Chiller 6's Tonnage from the last week of 2020 at the MAIN site
+Plan:
+#Task1: Determine the exact start and end dates for the last week of 2020 (e.g., 2020-12-24T00:00:00 to 2020-12-31T00:00:00) to be used as the download time range.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A confirmed start date and end date (ISO 8601 timestamps) representing the last week of 2020.
+
+#Task2: Verify that Chiller 6 exists at the MAIN site and identify the exact asset identifier and the sensor/property name corresponding to "Tonnage".
+#Agent2: IoT Data Download
+#Dependency2: None
+#ExpectedOutput2: Confirmed asset ID for Chiller 6 at MAIN site and the exact sensor/property name for Tonnage.
+
+#Task3: Download the Tonnage sensor data for Chiller 6 at the MAIN site for the time range determined in #S1, and save it as a JSON file.
+#Agent3: IoT Data Download
+#Dependency3: #S1, #S2
+#ExpectedOutput3: A JSON file containing the Tonnage sensor data for Chiller 6 at MAIN site for the last week of 2020.

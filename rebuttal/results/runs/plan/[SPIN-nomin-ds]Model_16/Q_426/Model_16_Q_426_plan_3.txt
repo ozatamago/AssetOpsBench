@@ -1,0 +1,16 @@
+Question: Could you identify any causal linkages between anomalies across KPIs to better understand the severity and interconnectedness?
+Plan:
+#Task1: Download historical sensor data for the target asset (e.g., CU02004 at SiteX) covering the relevant KPIs (e.g., "CHILLED WATER LEAVING TEMP" and "CHILLED WATER RETURN TEMP") for the analysis time window.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing timestamped historical values for the specified KPIs.
+
+#Task2: Analyze the downloaded time-series data to detect anomalies in each KPI and compute cross-KPI causal linkages (lead/lag relationships, precedence, and influence) between the detected anomalies, including severity and interconnectedness ratings.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A causal linkage report listing detected anomalies per KPI with timestamps and scores, plus which KPI anomalies precede or influence others, with severity and interconnection ratings.
+
+#Task3: Generate a prioritized work order based on the identified causal anomaly linkages and severity.
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A work order with recommended corrective/preventive actions, priority level, and affected equipment/KPIs.

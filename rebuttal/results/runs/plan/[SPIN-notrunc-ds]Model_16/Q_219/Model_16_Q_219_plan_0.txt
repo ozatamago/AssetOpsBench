@@ -1,0 +1,21 @@
+Question: Forecast 'Chiller 9 Condenser Water Flow' using data in 'chiller9_annotated_small_test.csv'. Use the following parameters as inputs 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+Plan:
+#Task1: Retrieve and prepare the historical sensor data for Chiller 9 from 'chiller9_annotated_small_test.csv', including the target 'Chiller 9 Condenser Water Flow' and the input parameters 'Chiller 9 Liquid Refrigerant Evaporator Temperature,Chiller 9 Return Temperature,Chiller 9 Tonnage,Chiller 9 Setpoint Temperature,Chiller 9 Supply Temperature,Chiller 9 Chiller % Loaded,Chiller 9 Condenser Water Supply To Chiller Temperature,Chiller 9 Power Input,Chiller 9 Chiller Efficiency'
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A cleaned and merged JSON/CSV dataset containing the target and all specified input parameters for Chiller 9, ready for time series analysis
+
+#Task2: Forecast the next horizon of 'Chiller 9 Condenser Water Flow' using the prepared dataset and the specified input parameters as exogenous regressors
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Forecasted values for 'Chiller 9 Condenser Water Flow' with associated timestamps and model performance metrics
+
+#Task3: Analyze the forecast results and detected anomalies in 'Chiller 9 Condenser Water Flow' to determine potential failure modes and relevant sensors for Chiller 9
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A list of potential failure modes linked to the forecasted flow behavior and the prioritized sensors for monitoring those failures
+
+#Task4: Generate a preventive or corrective work order for Chiller 9 based on the forecasted anomalies and identified failure modes
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order (with priority, recommended actions, and scheduling) addressing the predicted 'Chiller 9 Condenser Water Flow' issue

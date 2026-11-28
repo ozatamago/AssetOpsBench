@@ -1,0 +1,24 @@
+stop_index: 4
+
+truncated_plan: #Task1: Retrieve the list of failure modes for Chiller 9 and identify the relevant sensors that can detect condenser water side fouling, including the expected temporal behavior of those sensors.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes for Chiller 9 with the sensors relevant to condenser water side fouling and their expected temporal behavior.
+
+#Task2: Download historical sensor data for Chiller 9 at main site for the identified relevant sensors from 2020-04-20T12:30:00 to 2020-05-12T19:30:00.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: JSON files containing the historical sensor data for the relevant sensors of Chiller 9 over the specified time range.
+
+#Task3: Analyze the downloaded time-series data to detect anomalies indicative of condenser water side fouling in Chiller 9.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: An anomaly detection report identifying anomalous behaviors and timestamps in the Chiller 9 sensor data.
+
+#Task4: Check for existing corrective work orders for Chiller 9 related to condenser water side fouling and, if none exists, generate a work order recommendation based on the detected anomalies.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A work order recommendation (or confirmation of an existing corrective work order) for Chiller 9 addressing the detected condenser water side fouling anomalies.
+
+status: Not accomplished
+can_answer_now:False

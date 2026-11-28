@@ -1,0 +1,21 @@
+Question: Find a model for energy forecasting.
+Plan:
+#Task1: Download historical sensor data for the target asset (e.g., CU02004 at SiteX) including power/energy-related measurements such as "CHILLED WATER LEAVING TEMP" and "CHILLED WATER RETURN TEMP" over the desired time range.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A merged JSON file containing the historical sensor data and metadata for the target asset.
+
+#Task2: Analyze the downloaded time-series data to detect anomalies and understand the temporal behavior of the energy-related signals.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly report and characterization of the time-series data (trends, seasonality, anomalies).
+
+#Task3: Forecast the next 24 hours of the energy-related signal (e.g., power consumption) using the analyzed data and select the best-performing pretrained model.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: A forecast for the next 24 hours along with the selected model and its performance metrics.
+
+#Task4: Generate a preventive maintenance work order based on the forecast and any detected anomalies to address potential energy inefficiencies.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A prioritized work order with recommended preventive/corrective actions for the target asset.

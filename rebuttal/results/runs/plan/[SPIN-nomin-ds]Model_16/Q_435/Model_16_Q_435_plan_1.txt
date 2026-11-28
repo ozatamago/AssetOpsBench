@@ -1,0 +1,21 @@
+Question: Assume today is early of July 2020, I would like to review the alerts for chiller 9 with equipment ID CWC04009 for June 2020 and the work order should be generated based on the type of alerts.
+Plan:
+#Task1: Retrieve the historical sensor data and alerts for chiller 9 (equipment ID CWC04009) for the period of June 2020 (2020-06-01T00:00:00 to 2020-06-30T23:59:59)
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the June 2020 sensor data and alert records for CWC04009
+
+#Task2: Analyze the retrieved June 2020 data for CWC04009 to identify and classify anomalies and alert types
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A list of detected anomalies and their alert types for CWC04009 during June 2020
+
+#Task3: Map the identified alert types to relevant failure modes and prioritize the sensors associated with each failure for CWC04009
+#Agent3: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency3: #S2
+#ExpectedOutput3: A mapping of each alert type to its potential failure mode and prioritized monitoring sensors
+
+#Task4: Generate work orders for CWC04009 based on the classified alert types and mapped failure modes, including prioritization and recommended actions
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A set of generated work orders for CWC04009 with priorities, recommended corrective/preventive actions, and references to the triggering alerts

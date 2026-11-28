@@ -1,0 +1,16 @@
+Question: I would like to retrieve the corrective work order details for the equipment labeled as CWC04013 for the year 2017.
+Plan:
+#Task1: Retrieve all work orders for equipment CWC04013 for the year 2017
+#Agent1: WorkOrder Agent
+#Dependency1: None
+#ExpectedOutput1: A list of work orders (including work order IDs, types, dates, and statuses) associated with equipment CWC04013 for 2017
+
+#Task2: Filter the retrieved work orders to isolate only corrective work orders
+#Agent2: WorkOrder Agent
+#Dependency2: #S1
+#ExpectedOutput2: A filtered list containing only the corrective work orders for CWC04013 in 2017, with full details (ID, date, description, status, and recommended actions)
+
+#Task3: Summarize and present the corrective work order details for CWC04013 for 2017
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: A clear, consolidated summary of all corrective work order details for CWC04013 in 2017, including counts, dates, descriptions, and statuses

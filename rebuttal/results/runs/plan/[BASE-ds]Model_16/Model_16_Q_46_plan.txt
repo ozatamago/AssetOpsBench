@@ -1,0 +1,16 @@
+Question: retrieve the supply temperature data recorded last week for Chiller 3 (MAIN site)?
+Plan:
+#Task1: Retrieve the list of assets at site MAIN to confirm the asset identifier for Chiller 3
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A list of assets at site MAIN including the asset ID corresponding to Chiller 3
+
+#Task2: Download the supply temperature sensor data for Chiller 3 at site MAIN for last week (calculate the start and end dates for the past week)
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: A JSON file containing the supply temperature data for Chiller 3 at site MAIN for last week
+
+#Task3: Read and extract the supply temperature values from the downloaded JSON file
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: The parsed supply temperature data values for Chiller 3 at site MAIN for last week

@@ -1,0 +1,21 @@
+Question: List all failure modes of asset Wind Turbine.
+Plan:
+#Task1: List every failure mode of asset Wind Turbine, returning the full names of each failure mode (not just a count)
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: An enumerated list of all failure modes associated with asset Wind Turbine, with each failure mode explicitly named
+
+#Task2: Retrieve relevant sensors mapped to each failure mode of Wind Turbine
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A mapping of each Wind Turbine failure mode to its relevant monitoring sensors
+
+#Task3: Download historical sensor data for Wind Turbine assets
+#Agent3: IoT Data Download
+#Dependency3: #S2
+#ExpectedOutput3: Historical sensor data and metadata for the Wind Turbine assets covering the identified relevant sensors
+
+#Task4: Analyze the downloaded sensor data for anomalies associated with the listed failure modes
+#Agent4: Time Series Analytics and Forecasting
+#Dependency4: #S3
+#ExpectedOutput4: Anomaly detection results per failure mode indicating which failure modes show evidence in the Wind Turbine sensor data

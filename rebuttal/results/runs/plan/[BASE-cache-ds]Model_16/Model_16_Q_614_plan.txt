@@ -1,0 +1,21 @@
+Question: Purge unit of chiller 6 at MAIN site have possibility to excess purge, what is the plan by the maintenance experts to early detect the failure?
+Plan:
+#Task1: Retrieve the list of assets at site MAIN and confirm the asset ID for Chiller 6, then download historical sensor data for the purge unit of Chiller 6 (e.g., purge runtime, purge counter, and related purge parameters) for the past 30 days.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing the asset details for Chiller 6 at MAIN site and its purge unit sensor data (purge runtime, purge counter, and related parameters) for the past 30 days.
+
+#Task2: Identify the failure modes of Chiller 6 related to excess purge and determine the relevant sensors that can be used to monitor the excess purge failure.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of failure modes associated with excess purge for Chiller 6 and the prioritized relevant sensors for monitoring this specific failure.
+
+#Task3: Analyze the downloaded purge unit time-series data to detect anomalies and abnormal purge behavior indicative of excess purge.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: An anomaly detection report identifying abnormal purge patterns, timestamps of detected anomalies, and severity assessment for the purge unit of Chiller 6.
+
+#Task4: Generate a preventive maintenance work order for inspecting the purge unit of Chiller 6 based on the detected anomalies and relevant sensor recommendations.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A prioritized preventive maintenance work order with recommended inspection actions, monitoring thresholds, and scheduling for early detection of excess purge failure on Chiller 6.

@@ -1,0 +1,16 @@
+Question: What is the forecast for Chiller 6's energy consumption for next week based on data from the week of 2020-04-27 at the MAIN site?
+Plan:
+#Task1: Download historical sensor data for Chiller 6 at the MAIN site for the week of 2020-04-27, including energy consumption and related operating parameters (e.g., power input, chilled water temperatures).
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A JSON file containing Chiller 6 sensor data for the week of 2020-04-27 at the MAIN site.
+
+#Task2: Analyze the downloaded data to identify the energy consumption time series and confirm data quality (e.g., missing values, anomalies) for Chiller 6.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: A cleaned energy consumption time series for Chiller 6 with a summary of data quality issues.
+
+#Task3: Forecast Chiller 6's energy consumption for the next week using the cleaned time series.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: A one-week-ahead energy consumption forecast for Chiller 6 with confidence intervals.

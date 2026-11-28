@@ -1,0 +1,21 @@
+Question: I want to build an anomaly model for identifying a chiller trip failure for POKMAIN chiller 6. Provide me a list of sensors that I should use, along with the temporal behavior,
+Plan:
+#Task1: Identify all failure modes of Chiller 6 at POKMAIN and determine which correspond to a chiller trip, including the relevant sensors and their temporal behavior for trip detection.
+#Agent1: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency1: None
+#ExpectedOutput1: A list of failure modes associated with chiller trip for Chiller 6, the relevant sensors to monitor, and the expected temporal behavior of each sensor preceding a trip.
+
+#Task2: Download historical sensor data for the identified sensors for Chiller 6 at POKMAIN over a representative time window.
+#Agent2: IoT Data Download
+#Dependency2: #S1
+#ExpectedOutput2: Historical sensor data (JSON files) for the identified sensors of Chiller 6 at POKMAIN, merged into a single JSON file.
+
+#Task3: Analyze the downloaded time-series data to characterize anomalies and validate the temporal behavior patterns associated with chiller trip events.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S2
+#ExpectedOutput3: Anomaly analysis results confirming the sensor temporal behavior patterns and a recommended set of sensors and model configuration for the chiller trip anomaly model.
+
+#Task4: Create a preventive maintenance work order for Chiller 6 based on the identified trip failure risk and sensor monitoring recommendations.
+#Agent4: WorkOrder Agent
+#Dependency4: #S3
+#ExpectedOutput4: A generated work order with prioritized inspection and maintenance actions for Chiller 6 to mitigate chiller trip failure.

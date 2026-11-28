@@ -1,0 +1,21 @@
+Question: Using your knowledge of the industrial asset, can you suggest me a work order for alert RUL0014 with the context of 'Chiller - Cooling Substance Delta T Low' for closed-loop water-cool chiller its load is higher than the upper bound?
+Plan:
+#Task1: Retrieve the details of alert RUL0014 and the associated asset/site context, including the closed-loop water-cool chiller's load data and the "Chiller - Cooling Substance Delta T Low" condition, to confirm the load is above the upper bound.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON containing alert RUL0014 metadata, the associated asset and site identifiers, and the chiller load values with confirmation that load exceeds the upper bound.
+
+#Task2: Identify the failure modes and relevant sensors associated with a low cooling substance delta T on the closed-loop water-cool chiller, and determine the likely root causes given the high load condition.
+#Agent2: Failure Mode and Sensor Relevancy Expert for Industrial Asset
+#Dependency2: #S1
+#ExpectedOutput2: A list of candidate failure modes, mapped relevant sensors, and prioritized root-cause hypotheses for the low delta T under high load.
+
+#Task3: Analyze the chiller's historical sensor data (e.g., chilled water leaving/return temperature, power input) to detect anomalies and validate the suspected failure modes from the alert context.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1, #S2
+#ExpectedOutput3: Anomaly detection results and supporting time-series evidence that confirm or refine the root-cause hypotheses for alert RUL0014.
+
+#Task4: Generate a prioritized work order for alert RUL0014 with recommended corrective and preventive actions based on the confirmed root causes and analysis.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A work order (with priority, recommended actions, and inspection/maintenance tasks) addressing the low cooling substance delta T for the closed-loop water-cool chiller under high load.

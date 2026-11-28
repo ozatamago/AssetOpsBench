@@ -1,0 +1,21 @@
+Question: Find and run several methods to analyze data sensor 'Chiller 9 Condenser Water Flow' using data in 'data/tsfm_test_data/chiller9_tsad-small.csv'.
+Plan:
+#Task1: Download and prepare the sensor data for 'Chiller 9 Condenser Water Flow' from the file 'data/tsfm_test_data/chiller9_tsad-small.csv', and merge/convert it into a single JSON file suitable for analysis.
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: A single JSON file containing the 'Chiller 9 Condenser Water Flow' time series data ready for analysis.
+
+#Task2: Analyze the prepared 'Chiller 9 Condenser Water Flow' time series for anomalies and identify any sudden spikes or abnormal behavior.
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: An anomaly detection report listing detected anomalies/spikes with timestamps and severity for 'Chiller 9 Condenser Water Flow'.
+
+#Task3: Forecast the next 24 hours of 'Chiller 9 Condenser Water Flow' based on the prepared time series data.
+#Agent3: Time Series Analytics and Forecasting
+#Dependency3: #S1
+#ExpectedOutput3: A 24-hour forecast of 'Chiller 9 Condenser Water Flow' values with confidence intervals.
+
+#Task4: Create a work order for inspecting Chiller 9 based on the detected anomalies and forecast results.
+#Agent4: WorkOrder Agent
+#Dependency4: #S2, #S3
+#ExpectedOutput4: A generated work order (with ID, priority, and recommended actions) for Chiller 9 addressing the identified anomalies.

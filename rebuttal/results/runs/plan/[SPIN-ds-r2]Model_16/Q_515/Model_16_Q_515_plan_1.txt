@@ -1,0 +1,16 @@
+Question: Can you predict Chiller 9's performance for next week based on data from the week of 2020-04-27 at MAIN?
+Plan:
+#Task1: Download historical sensor data for Chiller 9 at site MAIN for the week of 2020-04-27, including performance-related sensors such as power input, chilled water leaving/return temperature, and evaporator leaving water temperature
+#Agent1: IoT Data Download
+#Dependency1: None
+#ExpectedOutput1: JSON file(s) containing Chiller 9 sensor data and metadata for the week of 2020-04-27 at MAIN
+
+#Task2: Analyze the downloaded time-series data for anomalies and forecast Chiller 9's performance for the next week
+#Agent2: Time Series Analytics and Forecasting
+#Dependency2: #S1
+#ExpectedOutput2: Anomaly report and a one-week performance forecast for Chiller 9 based on the 2020-04-27 week data
+
+#Task3: Generate a preventive maintenance work order for Chiller 9 based on the forecast and any detected anomalies
+#Agent3: WorkOrder Agent
+#Dependency3: #S2
+#ExpectedOutput3: Work order with recommended preventive/corrective actions and prioritization for Chiller 9
