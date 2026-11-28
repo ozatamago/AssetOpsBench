@@ -219,10 +219,10 @@ def ezgk_w1():
         a = st.mean(diff(col(R("BASE-ds"), k), col(R("BASE-min-ds"), k)))
         b = st.mean(diff(col(R("BASE-ds"), k), col(R("SPIN-ds"), k)))
         print(f"  share of SPIN's {name} reduction obtained by BASE-min: {a / b:.0%}")
-    print("eZGk W1 / oe9W W2, one-component ablations (variant − SPIN, DeepSeek, run 1)")
+    print("eZGk W1 / oe9W W2, one-component ablations (SPIN − SPIN without the component, DeepSeek, run 1)")
     for tag, name in (("SPIN-notrunc-ds", "Prefix truncation"), ("SPIN-nomin-ds", "Minimal-plan instruction"),
                       ("SPIN-nosim-ds", "Simulator")):
-        cost_row("SPIN-ds", tag, name)
+        cost_row(tag, "SPIN-ds", name)
     print(f"  plan-time input tokens (k), SPIN without simulator − SPIN: "
           f"{fmt(diff(col(R('SPIN-ds'), 'plan_k'), col(R('SPIN-nosim-ds'), 'plan_k')), 1)}")
 
