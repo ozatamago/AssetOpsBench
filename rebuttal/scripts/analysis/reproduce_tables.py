@@ -265,8 +265,8 @@ def oe9w_w2():
     print("oe9W W2, correctness of the paper's ablations (paper runs)")
     P = load_judge("judge_gpt5mini_evalagent_paper.jsonl")
     A = load_judge("judge_gpt5mini_evalagent_paper_ablations.jsonl")
-    for t, name in (("SPIN-Sim", "SPIN−Sim − SPIN"), ("SPIN-Critic", "SPIN−Critic − SPIN")):
-        print(f"  {name:<22} {fmt(diff(P['SPIN-a'], A[t]), 3)}")
+    for t, name in (("SPIN-Sim", "Simulator (SPIN − SPIN−Sim)"), ("SPIN-Critic", "Critic (SPIN − SPIN−Critic)")):
+        print(f"  {name:<30} {fmt(diff(A[t], P['SPIN-a']), 3)}")
 
 
 def oe9w_w3():
