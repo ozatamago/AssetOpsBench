@@ -72,12 +72,12 @@ python -m pip install -qU "psycopg[binary]>=3.1" "ibm-watsonx-ai>=1.4.0"
   # --trajectory_path "/home/track1_result/trajectory/[ReAct_CD][oracle_verify_recovery]Model_16/Q_1001_trajectory.json" \
   # --trajectory_path "/home/track1_result/trajectory/[ReAct_CD][no_verify]Model_16/Q_9_trajectory.json" \
 
-python /home/failure_mode_analysis.py \
-  --trajectory_path "/home/track1_result/trajectory/[ReAct_CD][oracle_verify_recovery]Model_16/Q_424_trajectory.json" \
-  --cache_dir "/home/track1_result/trajefm_outputs_new/fma_cache/[ReAct_CD][oracle_verify_recovery]Model_16" \
-  --output_dir "/home/track1_result/trajefm_outputs_new/fma_report/[ReAct_CD][oracle_verify_recovery]Model_16" \
-  --llm_model "20" \
-  --overwrite_stage_prefixes stage4_
+# python /home/failure_mode_analysis.py \
+#   --trajectory_path "/home/track1_result/trajectory/[ReAct_CD][oracle_verify_recovery]Model_16/Q_424_trajectory.json" \
+#   --cache_dir "/home/track1_result/trajefm_outputs_new/fma_cache/[ReAct_CD][oracle_verify_recovery]Model_16" \
+#   --output_dir "/home/track1_result/trajefm_outputs_new/fma_report/[ReAct_CD][oracle_verify_recovery]Model_16" \
+#   --llm_model "20" \
+#   --overwrite_stage_prefixes stage4_
 
 # python /home/failure_mode_analysis.py \
 #   --trajectory_dir "/home/track1_result/trajectory/[ReAct_CD][oracle_verify_recovery]Model_16" \
@@ -96,10 +96,10 @@ python /home/failure_mode_analysis.py \
 #   --overwrite_verification
 
 # /Users/yusuke/Desktop/Program/codabench/AssetOpsBench/benchmark/cods_track1/track1_result/trajectory/[BASE]Model_16
-# python /home/failure_mode_analysis.py \
-#   --trajectory_dir "/home/track1_result/trajectory/[BASE]Model_16" \
-#   --cache_dir "/home/track1_result/trajefm_outputs_new/fma_cache/[BASE]Model_16" \
-#   --output_dir "/home/track1_result/trajefm_outputs_new/fma_report/[BASE]Model_16" \
-#   --llm_model "20" \
-#   --overwrite_stage_cache \
-#   --overwrite_verification
+python /home/failure_mode_analysis.py \
+  --trajectory_dir "/home/track1_result/trajectory/[BASE]Model_16" \
+  --cache_dir "/home/track1_result/trajefm_outputs_new/fma_cache/[BASE]Model_16" \
+  --output_dir "/home/track1_result/trajefm_outputs_new/fma_report/[BASE]Model_16" \
+  --llm_model "20" \
+  # --overwrite_stage_cache \
+  # --overwrite_verification

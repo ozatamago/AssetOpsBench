@@ -222,15 +222,15 @@ python -m pip install -qU "psycopg[binary]>=3.1" "ibm-watsonx-ai>=1.4.0"
 #   --fallback-expected-label-source "failure_reason_labels" \
 #   --dep-key-mode "both"
 
-# python /home/verifier_oracle_threshold_sweep.py \
-#   --node-signature-table "/home/track1_result/node_signature_table/[ReAct_CD][no_verify]Model_16/node_signature_table_v4.json" \
-#   --frequency-model "/home/track1_result/frequency_model/[ReAct_CD][no_verify]Model_16/frequency_model_with_risk.json" \
-#   --output-dir "/home/track1_result/verifier_oracle/[ReAct_CD][no_verify]Model_16_resweep" \
-#   --mode resweep \
-#   --risk-field assigned_risk_weighted \
-#   --target-miss-rate 0.10 \
-#   --expected-label-source expected_exception_labels \
-#   --fallback-expected-label-source failure_reason_labels
+python /home/verifier_oracle_threshold_sweep.py \
+  --node-signature-table "/home/track1_result/node_signature_table/[ReAct_CD][no_verify]Model_16/node_signature_table_v4.json" \
+  --frequency-model "/home/track1_result/frequency_model/[ReAct_CD][no_verify]Model_16/frequency_model_with_risk.json" \
+  --output-dir "/home/track1_result/verifier_oracle/[ReAct_CD][no_verify]Model_16_resweep" \
+  --mode resweep \
+  --risk-field assigned_risk_weighted \
+  --target-miss-rate 0.10 \
+  --expected-label-source expected_exception_labels \
+  --fallback-expected-label-source failure_reason_labels
 
 # python /home/verifier_oracle_threshold_sweep.py \
 #   --node-signature-table "/home/track1_result/node_signature_table/[RAX_CD][no_verify]Model_16/node_signature_table_v4.json" \

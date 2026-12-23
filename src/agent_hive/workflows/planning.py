@@ -374,6 +374,120 @@ class PlanningWorkflow:
                 }
             )
         return out
+    
+    def module3_2_decide_flag_only(
+        self,
+        node: Dict[str, Any],
+        agent_env_specs_json: Union[List[Any], Dict[str, Any], str],
+    ) -> Dict[str, Any]:
+        """
+        Agent spec json と node 情報だけを使って、
+        verification flag が必要かどうかを判定する軽量モジュール。
+
+        Output shape:
+        {
+        "estimated_failure_risk": "high|medium|low",
+        "verification": true|false,
+        "decision_summary": "..."
+        }
+        """
+        system_summary = self.module3_interpret_execution_system(
+            agent_env_specs_json=agent_env_specs_json
+        )
+
+        prompt = f"""
+    You are Module 3.2 of a staged planner.
+
+    Your job is to decide whether ONE node should receive an explicit verification flag.
+
+    Important:
+    - Use only:
+    1. the node itself
+    2. the execution system summary derived from the agent spec json
+    - Do NOT use exception taxonomy.
+    - Do NOT use expected_exception.
+    - Do NOT use empirical failure profiles.
+    - Do NOT create branches.
+    - Do NOT propose recovery actions.
+
+    Decision rule:
+    - Set verification=true only when this node appears risky enough that the execution system is not reliable enough to safely absorb a likely failure on its own.
+    - Otherwise set verification=false.
+
+    You should reason mainly from:
+    - how externally grounded the node task is
+    - whether the node seems retrieval-heavy, analysis-heavy, or contract-sensitive
+    - whether the execution system is weak at:
+    - independent checking
+    - local repair
+    - evidence confirmation
+    - safe termination
+
+    Return JSON only.
+
+    Return exactly one JSON object in this format:
+    {{
+    "estimated_failure_risk": "high|medium|low",
+    "verification": true,
+    "decision_summary": "short explanation"
+    }}
+
+    Input node:
+    {self._json(node)}
+
+    Execution system summary:
+    {self._json(system_summary)}
+        """.strip()
+
+        result = self._call_llm_json(prompt, kind="flag_only")
+
+        return {
+            "estimated_failure_risk": str(result.get("estimated_failure_risk", "low")).strip().lower(),
+            "verification": bool(result.get("verification", False)),
+            "decision_summary": str(result.get("decision_summary", "")),
+        }
+
+
+    def module3_2_generate_flag_for_node(
+        self,
+        node: Dict[str, Any],
+        agent_env_specs_json: Union[List[Any], Dict[str, Any], str],
+    ) -> Dict[str, Any]:
+        """
+        node に verification flag だけ追加して返す。
+        branches は作らない。
+        """
+        decision = self.module3_2_decide_flag_only(
+            node=node,
+            agent_env_specs_json=agent_env_specs_json,
+        )
+
+        final_node = copy.deepcopy(node)
+        final_node["verification"] = bool(decision.get("verification", False))
+        final_node["flag_risk"] = decision.get("estimated_failure_risk", "low")
+        final_node["flag_reason"] = decision.get("decision_summary", "")
+        return final_node
+
+
+    def module3_2_generate_flags_for_plan(
+        self,
+        base_plan: Dict[str, Any],
+        agent_env_specs_json: Union[List[Any], Dict[str, Any], str],
+    ) -> List[Dict[str, Any]]:
+        """
+        base plan の各 node に verification flag だけを追加する。
+        """
+        nodes = base_plan.get("nodes", [])
+        updated_nodes: List[Dict[str, Any]] = []
+
+        for node in nodes:
+            updated_node = self.module3_2_generate_flag_for_node(
+                node=node,
+                agent_env_specs_json=agent_env_specs_json,
+            )
+            updated_nodes.append(updated_node)
+
+        return updated_nodes
 
     def module3_interpret_execution_system(
         self,
@@ -1989,6 +2103,39 @@ Inputs:
             print(f"final_plan(no_verify): {base_plan}", flush=True)
             return base_plan
         
+        if mode.startswith("flag_only"):
+            plan_path = Path(
+                f"/home/track1_result/plan/[ReAct_CD][no_verify]Model_16/Model_16_Q_{qid}_plan.txt"
+            )
+
+            if plan_path.exists():
+                text = plan_path.read_text(encoding="utf-8")
+                base_plan_text = self._extract_json_text(text, kind="plan")
+                base_plan = json.loads(base_plan_text)
+                print(f"Loaded existing no_verify plan from {plan_path}: {base_plan}", flush=True)
+            else:
+                base_plan = self.module1_generate_base_plan(
+                    task_description=task_description,
+                    agent_catalog=agent_catalog,
+                    step_type_library=step_type_library,
+                    output_format=output_format,
+                    constraints=constraints,
+                )
+                print(f"Generated base_plan for flag_only: {base_plan}", flush=True)
+
+            module3_2_nodes = self.module3_2_generate_flags_for_plan(
+                base_plan=base_plan,
+                agent_env_specs_json=agent_env_specs_json,
+            )
+
+            flag_only_plan = {
+                "answer_contract": base_plan.get("answer_contract", ""),
+                "nodes": module3_2_nodes,
+            }
+
+            print(f"flag_only_plan: {flag_only_plan}", flush=True)
+            return flag_only_plan
+                
         if mode.startswith("allocation_only"):
             if qid is not None:
                 plan_path = Path(

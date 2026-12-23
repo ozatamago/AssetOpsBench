@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -6,12 +9,18 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import matplotlib.pyplot as plt
+
+
+MAJOR_GROUPS = ["1", "2", "3", "4"]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Compare overlapping-qid FMA reports in two directories and "
-            "print total flag counts and per-flag counts for each directory."
+            "Compare overlapping-qid FMA reports in two directories, "
+            "print total flag counts and per-flag counts for each directory, "
+            "and save a grouped bar chart aggregated by major flag group."
         )
     )
     parser.add_argument(
@@ -25,9 +34,33 @@ def parse_args() -> argparse.Namespace:
         help="Second FMA report directory (e.g. no_verify).",
     )
     parser.add_argument(
+        "--label-a",
+        type=str,
+        default="Directory A",
+        help="Legend label for dir_a.",
+    )
+    parser.add_argument(
+        "--label-b",
+        type=str,
+        default="Directory B",
+        help="Legend label for dir_b.",
+    )
+    parser.add_argument(
         "--recursive",
         action="store_true",
         help="Search JSON files recursively.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        required=True,
+        help="Directory to save JSON summaries and figure files.",
+    )
+    parser.add_argument(
+        "--plot-title",
+        type=str,
+        default="Flag counts aggregated by major group",
+        help="Figure title.",
     )
     parser.add_argument(
         "--pretty-json",
@@ -52,7 +85,6 @@ def extract_qid_from_filename(path: Path) -> Optional[str]:
 
 
 def extract_qid_from_data(data: Dict[str, Any], path: Path) -> Optional[str]:
-    # Common direct keys
     for key in ("qid", "QID", "question_id", "id"):
         if key in data:
             value = data[key]
@@ -61,8 +93,6 @@ def extract_qid_from_data(data: Dict[str, Any], path: Path) -> Optional[str]:
                 m = re.search(r"(\d+)", text)
                 if m:
                     return str(int(m.group(1)))
-
-    # Fallback to filename
     return extract_qid_from_filename(path)
 
 
@@ -82,7 +112,6 @@ def normalize_flag_record(raw_flag: Any) -> Optional[Dict[str, Any]]:
 
 
 def extract_all_flags(data: Dict[str, Any]) -> List[Dict[str, Any]]:
-    # Preferred source
     if isinstance(data.get("all_flags"), list):
         out = []
         for raw in data["all_flags"]:
@@ -91,7 +120,6 @@ def extract_all_flags(data: Dict[str, Any]) -> List[Dict[str, Any]]:
                 out.append(item)
         return out
 
-    # Fallback: flags_by_layer
     if isinstance(data.get("flags_by_layer"), dict):
         out = []
         for _, flags in data["flags_by_layer"].items():
@@ -102,7 +130,6 @@ def extract_all_flags(data: Dict[str, Any]) -> List[Dict[str, Any]]:
                         out.append(item)
         return out
 
-    # Fallback: flags_by_node
     if isinstance(data.get("flags_by_node"), dict):
         out = []
         for _, flags in data["flags_by_node"].items():
@@ -119,6 +146,12 @@ def extract_all_flags(data: Dict[str, Any]) -> List[Dict[str, Any]]:
 def load_json(path: Path) -> Dict[str, Any]:
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def dump_json(obj: Any, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
 
 
 def scan_report_dir(report_dir: Path, recursive: bool) -> Dict[str, Path]:
@@ -192,6 +225,79 @@ def summarize_for_qids(qid_to_path: Dict[str, Path], target_qids: List[str]) -> 
     }
 
 
+def aggregate_major_flag_groups(per_flag: Dict[str, int]) -> Dict[str, int]:
+    grouped = {k: 0 for k in MAJOR_GROUPS}
+
+    for flag_name, count in per_flag.items():
+        m = re.match(r"^(\d+)", str(flag_name).strip())
+        if not m:
+            continue
+        major = m.group(1)
+        if major in grouped:
+            grouped[major] += int(count)
+
+    return grouped
+
+
+def plot_major_group_bars(
+    grouped_a: Dict[str, int],
+    grouped_b: Dict[str, int],
+    *,
+    label_a: str,
+    label_b: str,
+    title: str,
+    output_dir: Path,
+) -> None:
+    x = list(range(len(MAJOR_GROUPS)))
+    values_a = [grouped_a[g] for g in MAJOR_GROUPS]
+    values_b = [grouped_b[g] for g in MAJOR_GROUPS]
+
+    width = 0.36
+
+    fig, ax = plt.subplots(figsize=(8.0, 5.0))
+
+    bars_a = ax.bar(
+        [i - width / 2 for i in x],
+        values_a,
+        width,
+        label=label_a,
+        color="red",
+    )
+    bars_b = ax.bar(
+        [i + width / 2 for i in x],
+        values_b,
+        width,
+        label=label_b,
+        color="blue",
+    )
+
+    ax.set_title(title)
+    ax.set_xlabel("Flag major group")
+    ax.set_ylabel("Count")
+    ax.set_xticks(x)
+    ax.set_xticklabels(MAJOR_GROUPS)
+    ax.legend()
+
+    ymax = max(values_a + values_b) if (values_a or values_b) else 0
+    ax.set_ylim(0, max(1, ymax * 1.18))
+
+    for bars in (bars_a, bars_b):
+        for bar in bars:
+            h = bar.get_height()
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                h,
+                f"{int(h)}",
+                ha="center",
+                va="bottom",
+            )
+
+    fig.tight_layout()
+    fig.savefig(output_dir / "flag_major_group_grouped_bar.png", dpi=200)
+    fig.savefig(output_dir / "flag_major_group_grouped_bar.pdf")
+    plt.close(fig)
+
+
 def print_summary(label: str, summary: Dict[str, Any]) -> None:
     print("=" * 80)
     print(label)
@@ -208,8 +314,17 @@ def print_summary(label: str, summary: Dict[str, Any]) -> None:
             print(f"  {flag_name}: {count}")
 
 
+def print_grouped_summary(label: str, grouped: Dict[str, int]) -> None:
+    print(f"{label} aggregated major groups:")
+    for g in MAJOR_GROUPS:
+        print(f"  {g}: {grouped[g]}")
+
+
 def main() -> int:
     args = parse_args()
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     dir_a = Path(args.dir_a)
     dir_b = Path(args.dir_b)
@@ -234,20 +349,41 @@ def main() -> int:
     summary_a = summarize_for_qids(qid_to_path_a, overlap_qids)
     summary_b = summarize_for_qids(qid_to_path_b, overlap_qids)
 
-    print_summary("Directory A summary", summary_a)
-    print_summary("Directory B summary", summary_b)
+    grouped_a = aggregate_major_flag_groups(summary_a["per_flag"])
+    grouped_b = aggregate_major_flag_groups(summary_b["per_flag"])
+
+    print_summary(args.label_a, summary_a)
+    print_summary(args.label_b, summary_b)
+    print_grouped_summary(args.label_a, grouped_a)
+    print_grouped_summary(args.label_b, grouped_b)
+
+    plot_major_group_bars(
+        grouped_a,
+        grouped_b,
+        label_a=args.label_a,
+        label_b=args.label_b,
+        title=args.plot_title,
+        output_dir=output_dir,
+    )
+
+    final_summary = {
+        "dir_a": str(dir_a),
+        "dir_b": str(dir_b),
+        "label_a": args.label_a,
+        "label_b": args.label_b,
+        "num_qids_dir_a": len(qids_a),
+        "num_qids_dir_b": len(qids_b),
+        "num_overlap_qids": len(overlap_qids),
+        "overlap_qids": overlap_qids,
+        "summary_dir_a": summary_a,
+        "summary_dir_b": summary_b,
+        "major_group_summary_dir_a": grouped_a,
+        "major_group_summary_dir_b": grouped_b,
+    }
+
+    dump_json(final_summary, output_dir / "flag_group_comparison_summary.json")
 
     if args.pretty_json:
-        final_summary = {
-            "dir_a": str(dir_a),
-            "dir_b": str(dir_b),
-            "num_qids_dir_a": len(qids_a),
-            "num_qids_dir_b": len(qids_b),
-            "num_overlap_qids": len(overlap_qids),
-            "overlap_qids": overlap_qids,
-            "summary_dir_a": summary_a,
-            "summary_dir_b": summary_b,
-        }
         print("=" * 80)
         print("JSON summary")
         print("-" * 80)

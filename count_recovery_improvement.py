@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 from collections import Counter
@@ -19,12 +20,28 @@ STATUS_MAP = {
 
 RECOVERY_NODE_RE = re.compile(r"^R_(S\d+)$")
 
+SELECTED_TRANSITIONS = [
+    "P->A",
+    "N->A",
+    "E->A",
+    "E->P",
+    "E->N",
+    "N->P",
+    "P->N",
+    "A->P",
+    "A->N",
+    "A->E",
+    "P->E",
+    "N->E",
+]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Analyze status transitions from source nodes S_i to their "
-            "corresponding recovery nodes R_Si."
+            "corresponding recovery nodes R_Si, and save summary tables "
+            "and a transition bar chart."
         )
     )
 
@@ -46,7 +63,16 @@ def parse_args() -> argparse.Namespace:
         "--output_path",
         type=str,
         default="",
-        help="Optional path to save the result JSON. If omitted, print to stdout.",
+        help=(
+            "Optional path to save the main result JSON. "
+            "If omitted, print to stdout only."
+        ),
+    )
+    parser.add_argument(
+        "--plot-title",
+        type=str,
+        default="Recovery transition counts",
+        help="Title for the transition bar chart.",
     )
     return parser.parse_args()
 
@@ -158,7 +184,6 @@ def analyze_one_trajectory(path: Path) -> Dict[str, Any]:
         "num_recovery_pairs": len(pairs),
         "transition_counts": dict(transition_counts),
 
-        # 以前の主要指標
         "num_source_PNE": sum(
             1 for p in pairs if p["source_status"] in {"P", "N", "E"}
         ),
@@ -167,7 +192,6 @@ def analyze_one_trajectory(path: Path) -> Dict[str, Any]:
             if p["source_status"] in {"P", "N", "E"} and p["recovery_status"] == "A"
         ),
 
-        # 追加したい悪化遷移
         "num_A_to_P": transition_counts["A->P"],
         "num_A_to_N": transition_counts["A->N"],
         "num_A_to_E": transition_counts["A->E"],
@@ -192,16 +216,31 @@ def aggregate_file_results(file_results: List[Dict[str, Any]]) -> Dict[str, Any]
     for fr in file_results:
         total_transition_counts.update(fr.get("transition_counts", {}))
 
+    total_source_pne = sum(fr["num_source_PNE"] for fr in file_results)
+    total_improved_pne_to_a = sum(fr["num_improved_PNE_to_A"] for fr in file_results)
+
+    selected_transition_counts = {
+        key: int(total_transition_counts.get(key, 0))
+        for key in SELECTED_TRANSITIONS
+    }
+
     total = {
         "num_files": len(file_results),
         "total_recovery_pairs": sum(fr["num_recovery_pairs"] for fr in file_results),
-        "total_source_PNE": sum(fr["num_source_PNE"] for fr in file_results),
-        "total_improved_PNE_to_A": sum(fr["num_improved_PNE_to_A"] for fr in file_results),
+        "total_source_PNE": total_source_pne,
+        "total_improved_PNE_to_A": total_improved_pne_to_a,
+        "improvement_rate_PNE_to_A": (
+            total_improved_pne_to_a / total_source_pne if total_source_pne else 0.0
+        ),
 
         "total_A_to_P": sum(fr["num_A_to_P"] for fr in file_results),
         "total_A_to_N": sum(fr["num_A_to_N"] for fr in file_results),
         "total_A_to_E": sum(fr["num_A_to_E"] for fr in file_results),
         "total_A_to_PNE": sum(fr["num_A_to_PNE"] for fr in file_results),
+
+        "total_E_to_P": sum(fr["transition_counts"].get("E->P", 0) for fr in file_results),
+        "total_E_to_N": sum(fr["transition_counts"].get("E->N", 0) for fr in file_results),
+        "total_N_to_P": sum(fr["transition_counts"].get("N->P", 0) for fr in file_results),
 
         "total_P_to_N": sum(fr["num_P_to_N"] for fr in file_results),
         "total_P_to_E": sum(fr["num_P_to_E"] for fr in file_results),
@@ -209,10 +248,143 @@ def aggregate_file_results(file_results: List[Dict[str, Any]]) -> Dict[str, Any]
         "total_P_or_N_to_E": sum(fr["num_P_or_N_to_E"] for fr in file_results),
 
         "transition_counts": dict(total_transition_counts),
+        "selected_transition_counts": selected_transition_counts,
         "files": file_results,
     }
 
     return total
+
+
+def build_summary_table_rows(result: Dict[str, Any]) -> List[Dict[str, Any]]:
+    return [
+        {
+            "metric": "total_recovery_pairs",
+            "value": result["total_recovery_pairs"],
+        },
+        {
+            "metric": "total_source_PNE",
+            "value": result["total_source_PNE"],
+        },
+        {
+            "metric": "total_improved_PNE_to_A",
+            "value": result["total_improved_PNE_to_A"],
+        },
+        {
+            "metric": "improvement_rate_PNE_to_A",
+            "value": result["improvement_rate_PNE_to_A"],
+        },
+                {
+            "metric": "total_E_to_P",
+            "value": result["total_E_to_P"],
+        },
+        {
+            "metric": "total_E_to_N",
+            "value": result["total_E_to_N"],
+        },
+        {
+            "metric": "total_N_to_P",
+            "value": result["total_N_to_P"],
+        },
+        {
+            "metric": "total_A_to_PNE",
+            "value": result["total_A_to_PNE"],
+        },
+        {
+            "metric": "total_P_or_N_to_E",
+            "value": result["total_P_or_N_to_E"],
+        },
+        {
+            "metric": "total_A_to_P",
+            "value": result["total_A_to_P"],
+        },
+        {
+            "metric": "total_A_to_N",
+            "value": result["total_A_to_N"],
+        },
+        {
+            "metric": "total_A_to_E",
+            "value": result["total_A_to_E"],
+        },
+        {
+            "metric": "total_P_to_N",
+            "value": result["total_P_to_N"],
+        },
+        {
+            "metric": "total_P_to_E",
+            "value": result["total_P_to_E"],
+        },
+        {
+            "metric": "total_N_to_E",
+            "value": result["total_N_to_E"],
+        },
+    ]
+
+
+def save_summary_csv(rows: List[Dict[str, Any]], out_csv: Path) -> None:
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    with out_csv.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["metric", "value"])
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
+def plot_selected_transitions(
+    result: Dict[str, Any],
+    out_png: Path,
+    out_pdf: Path,
+    title: str,
+) -> None:
+    import matplotlib.pyplot as plt
+
+    counts = result["selected_transition_counts"]
+    labels = SELECTED_TRANSITIONS
+    values = [counts.get(k, 0) for k in labels]
+
+    fig, ax = plt.subplots(figsize=(8.2, 4.8))
+    bars = ax.bar(labels, values)
+
+    ax.set_title(title)
+    ax.set_xlabel("Transition")
+    ax.set_ylabel("Count")
+    ax.set_xticklabels(labels, rotation=30, ha="right")
+
+    ymax = max(values) if values else 0
+    ax.set_ylim(0, max(1, ymax * 1.15))
+
+    for bar, value in zip(bars, values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height(),
+            str(value),
+            ha="center",
+            va="bottom",
+        )
+
+    fig.tight_layout()
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_png, dpi=200)
+    fig.savefig(out_pdf)
+    plt.close(fig)
+
+
+def print_human_summary(result: Dict[str, Any]) -> None:
+    print("=" * 80)
+    print("Recovery summary")
+    print("-" * 80)
+    print(f"num_files: {result['num_files']}")
+    print(f"total_recovery_pairs: {result['total_recovery_pairs']}")
+    print(f"total_source_PNE: {result['total_source_PNE']}")
+    print(f"total_improved_PNE_to_A: {result['total_improved_PNE_to_A']}")
+    print(f"improvement_rate_PNE_to_A: {result['improvement_rate_PNE_to_A']:.4f}")
+    print(f"total_E_to_P: {result['total_E_to_P']}")
+    print(f"total_E_to_N: {result['total_E_to_N']}")
+    print(f"total_N_to_P: {result['total_N_to_P']}")
+    print(f"total_A_to_PNE: {result['total_A_to_PNE']}")
+    print(f"total_P_or_N_to_E: {result['total_P_or_N_to_E']}")
+    print("selected_transition_counts:")
+    for key in SELECTED_TRANSITIONS:
+        print(f"  {key}: {result['selected_transition_counts'].get(key, 0)}")
 
 
 def main() -> None:
@@ -236,7 +408,44 @@ def main() -> None:
         out_path = Path(args.output_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(text, encoding="utf-8")
-    else:
+
+        stem = out_path.with_suffix("")
+        summary_rows = build_summary_table_rows(result)
+
+        summary_json_path = stem.parent / f"{stem.name}_summary_table.json"
+        summary_csv_path = stem.parent / f"{stem.name}_summary_table.csv"
+        transition_json_path = stem.parent / f"{stem.name}_selected_transitions.json"
+        transition_png_path = stem.parent / f"{stem.name}_transition_bar.png"
+        transition_pdf_path = stem.parent / f"{stem.name}_transition_bar.pdf"
+
+        summary_json_path.write_text(
+            json.dumps(summary_rows, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        save_summary_csv(summary_rows, summary_csv_path)
+
+        transition_json_path.write_text(
+            json.dumps(
+                {
+                    "selected_transition_counts": result["selected_transition_counts"],
+                    "improvement_rate_PNE_to_A": result["improvement_rate_PNE_to_A"],
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+        plot_selected_transitions(
+            result=result,
+            out_png=transition_png_path,
+            out_pdf=transition_pdf_path,
+            title=args.plot_title,
+        )
+
+    print_human_summary(result)
+
+    if not args.output_path:
         print(text)
 
 

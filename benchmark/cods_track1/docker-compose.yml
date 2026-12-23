@@ -11,16 +11,16 @@ services:
       # - ../../src/TrajFM:/home/TrajFM:ro
       # - ../../src/TrajFM_w_verification_recovery:/home/TrajFM:ro
       # - ../../src/TrajFM_w_verification_recovery:/home/TrajFM:ro
-      - ./entrypoint_failure_modes_analysis_new.sh:/home/entrypoint.sh
-      - ../../src/TrajFM_vr/failure_mode_analysis.py:/home/failure_mode_analysis.py
+      # - ./entrypoint_failure_modes_analysis_new.sh:/home/entrypoint.sh
+      # - ../../src/TrajFM_vr/failure_mode_analysis.py:/home/failure_mode_analysis.py
 
-      # # for ReAct conditional planning
-      # - ./entrypoint_react_conditional_planning.sh:/home/entrypoint.sh
-      # - ./run_track_1_react_conditional_planning.py:/home/run_track_1.py
-      # - ../../src/agent_hive/workflows/track1_planning_react_conditional_planning.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/track1_planning.py
-      # - ../../src/agent_hive/agents/plan_reviewer_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/agents/plan_reviewer_agent.py
-      # - ../../src/agent_hive/workflows/sequential_conditional_planning.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/sequential.py
-      # - ../../src/agent_hive/agents/react_reflect_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/agents/react_reflect_agent.py
+      # for ReAct conditional planning
+      - ./entrypoint_react_conditional_planning.sh:/home/entrypoint.sh
+      - ./run_track_1_react_conditional_planning.py:/home/run_track_1.py
+      - ../../src/agent_hive/workflows/track1_planning_react_conditional_planning.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/track1_planning.py
+      - ../../src/agent_hive/agents/plan_reviewer_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/agents/plan_reviewer_agent.py
+      - ../../src/agent_hive/workflows/sequential_conditional_planning.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/workflows/sequential.py
+      - ../../src/agent_hive/agents/react_reflect_agent.py:/opt/conda/envs/assetopsbench/lib/python3.12/site-packages/agent_hive/agents/react_reflect_agent.py
 
       # # for ReActXen conditional planning
       # - ./entrypoint_reactxen_conditional_planning.sh:/home/entrypoint.sh

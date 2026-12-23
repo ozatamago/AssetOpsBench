@@ -177,7 +177,7 @@ def process_trajectories(
             for cur_trial in range(1, max_trial + 1):
                 print(f"[{_ts()}] [TRY] {cur_trial}/{max_trial} ut_id={ut_id}", flush=True)
 
-                faulthandler.dump_traceback_later(30, repeat=False)
+                faulthandler.dump_traceback_later(1800, repeat=False)
 
                 try:
                     with Timer("get_llm_answer_from_json"):

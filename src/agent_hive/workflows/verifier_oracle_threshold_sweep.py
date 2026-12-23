@@ -6,7 +6,7 @@ import csv
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
-
+import matplotlib.pyplot as plt
 
 OUTCOME_LABELS = ["A", "P", "N", "E"]
 
@@ -376,6 +376,77 @@ def apply_existing_oracle(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         out.append(rr)
     return out
 
+def plot_threshold_verify_miss_curve(
+    curve: List[Dict[str, Any]],
+    output_dir: Path,
+    *,
+    chosen: Optional[Dict[str, Any]],
+    target_miss_rate: float,
+    risk_field: str,
+) -> None:
+    if not curve:
+        return
+
+    # 図としては threshold を左から右へ増加させた方が読みやすい
+    curve_sorted = sorted(
+        [row for row in curve if row.get("threshold") is not None],
+        key=lambda x: float(x["threshold"])
+    )
+
+    thresholds = [float(row["threshold"]) for row in curve_sorted]
+    verify_rates = [float(row["verify_rate"]) for row in curve_sorted]
+    miss_rates = [float(row["miss_rate"]) for row in curve_sorted]
+
+    plt.figure(figsize=(7, 4.5))
+    plt.plot(thresholds, verify_rates, label="verify rate")
+    plt.plot(thresholds, miss_rates, label="miss rate")
+
+    # miss rate <= 10% の基準線
+    plt.axhline(
+        y=float(target_miss_rate),
+        linestyle="--",
+        label=f"miss rate target = {target_miss_rate:.2f}",
+    )
+
+    # 採用 threshold があれば縦線で示す
+    if chosen is not None and chosen.get("threshold") is not None:
+        tau = float(chosen["threshold"])
+        plt.axvline(
+            x=tau,
+            linestyle="--",
+            label=f"chosen threshold = {tau:.4f}",
+        )
+
+        # 採用点を明示
+        if chosen.get("verify_rate") is not None:
+            plt.scatter([tau], [float(chosen["verify_rate"])])
+        if chosen.get("miss_rate") is not None:
+            plt.scatter([tau], [float(chosen["miss_rate"])])
+
+        annotation = (
+            f"tau={tau:.4f}\n"
+            f"verify={float(chosen['verify_rate']):.3f}\n"
+            f"miss={float(chosen['miss_rate']):.3f}"
+        )
+        plt.annotate(
+            annotation,
+            xy=(tau, float(chosen["miss_rate"])),
+            xytext=(8, 8),
+            textcoords="offset points",
+        )
+
+    plt.xlabel("oracle threshold")
+    plt.ylabel("rate")
+    plt.title("Oracle threshold vs verify rate / miss rate")
+    plt.ylim(0.0, 1.0)
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+
+    plt.savefig(output_dir / "oracle_threshold_verify_miss_curve.png", dpi=200)
+    plt.savefig(output_dir / "oracle_threshold_verify_miss_curve.pdf")
+    plt.close()
+
 
 # -----------------------------------------------------------------------------
 # CLI
@@ -511,6 +582,29 @@ def main() -> None:
         for row in curve:
             writer.writerow(row)
 
+    dump_json(curve, output_dir / "threshold_sweep_curve.json")
+    with (output_dir / "threshold_sweep_curve.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "threshold",
+                "num_evaluated_nodes",
+                "tp", "fp", "fn", "tn",
+                "precision", "recall", "f1", "accuracy", "miss_rate", "verify_rate",
+            ],
+        )
+        writer.writeheader()
+        for row in curve:
+            writer.writerow(row)
+
+    plot_threshold_verify_miss_curve(
+        curve=curve,
+        output_dir=output_dir,
+        chosen=chosen,
+        target_miss_rate=float(args.target_miss_rate),
+        risk_field=args.risk_field,
+    )
+    
     if chosen is None:
         summary = {
             "status": "no_threshold_found",

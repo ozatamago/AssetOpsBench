@@ -56,15 +56,23 @@ run_trajfm () {
   "${CMD[@]}"
 }
 
-# ---- Run BASE and BASE_RAX ----
-TAGS=("BASE" "BASE_RAX")
-TRAJ_DIRS=(
-  "${TRACK_OUT}/trajectory/[BASE]Model_16"
-  "${TRACK_OUT}/trajectory/[BASE_RAX]Model_16"
+# ---- Run BASE, ReAct_CD no_verify, and ReAct_CD oracle_verify_recovery ----
+TAGS=(
+  # "BASE"
+  # "REACT_CD_NOVERIFY"
+  "REACT_CD_ORACLE_VERIFY_RECOVERY"
 )
+
+TRAJ_DIRS=(
+  # "${TRACK_OUT}/trajectory/[BASE]Model_16"
+  # "${TRACK_OUT}/trajectory/[ReAct_CD][no_verify]Model_16"
+  "${TRACK_OUT}/trajectory/[ReAct_CD][oracle_verify_recovery]Model_16"
+)
+
 WORKDIRS=(
-  "${OUT_ROOT}/base_new/work"
-  "${OUT_ROOT}/base_rax_new/work"
+  # "${OUT_ROOT}/base_new/work"
+  # "${OUT_ROOT}/react_cd_no_verify/work"
+  "${OUT_ROOT}/react_cd_oracle_verify_recovery/work"
 )
 
 for i in "${!TAGS[@]}"; do
@@ -72,5 +80,6 @@ for i in "${!TAGS[@]}"; do
 done
 
 echo "[trajfm] Done."
-echo "[trajfm] BASE outputs:     ${OUT_ROOT}/base_new/work"
-echo "[trajfm] BASE_RAX outputs: ${OUT_ROOT}/base_rax_new/work"
+echo "[trajfm] BASE outputs:                             ${OUT_ROOT}/base_new/work"
+echo "[trajfm] ReAct_CD no_verify outputs:               ${OUT_ROOT}/react_cd_no_verify/work"
+echo "[trajfm] ReAct_CD oracle_verify_recovery outputs:  ${OUT_ROOT}/react_cd_oracle_verify_recovery/work"
